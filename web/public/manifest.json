@@ -1,0 +1,23 @@
+{
+  "name": "輔你同行 CounselorSim",
+  "short_name": "輔你同行",
+  "description": "專為臺灣國中小輔導教師設計的 AI 晤談模擬演練系統",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

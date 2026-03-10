@@ -1,0 +1,476 @@
+{
+  "generated": {
+    "ui-hero": {
+      "timestamp": "2026-03-04T07:15:54.091055+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A warm illustration of a counselor and a student sitting together in a school counseling room, the counselor listening attentively, the student starting to open up, soft warm tones, gentle sunlight through window, educational and compassionate atmosphere, Taiwanese school setting, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\ui\\hero.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 916228,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "ui-guide-steps": {
+      "timestamp": "2026-03-04T07:47:14.520320+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Four small sequential illustrations showing: 1) choosing a scenario card 2) reading a case briefing 3) chatting with a virtual student 4) reviewing a feedback report, simple clean icons arranged horizontally, warm teal and neutral tones, aspect ratio 4:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "4:1",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\ui\\guide-steps.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 949289,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "ui-empty-state": {
+      "timestamp": "2026-03-04T07:15:54.091055+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A friendly simple illustration of an empty notebook with a pencil and a small plant growing beside it, minimal clean style, encouraging and warm, suggesting 'start your first practice', soft teal accent color, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\ui\\empty-state.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 725008,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "ui-feedback-complete": {
+      "timestamp": "2026-03-04T07:15:54.091055+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A cheerful illustration of a graduation cap with sparkles and a small trophy, celebrating completion of a counseling practice session, warm teal and gold tones, achievement feeling, simple and clean, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\ui\\feedback-complete.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 827072,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "ui-coach-mode": {
+      "timestamp": "2026-03-04T07:15:54.091055+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A friendly illustration of a wise owl wearing glasses, holding a small lightbulb, warm amber tones, representing a helpful coach giving hints, simple cute design, educational feel, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\ui\\coach-mode.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 977224,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "scene-counseling-room": {
+      "timestamp": "2026-03-04T07:27:08.000912+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A warm inviting school counseling room in Taiwan, soft lighting, two comfortable chairs facing each other, a small table between them, tissue box on table, some books and plants, window with curtains letting in gentle sunlight, calm and safe atmosphere, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\scenes\\counseling-room.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 915498,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "scene-counseling-room-kids": {
+      "timestamp": "2026-03-04T07:27:08.000912+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A warm child-friendly school counseling room in Taiwan, soft colorful cushions, toy corner with stuffed animals and board games, picture books on low shelves, small chairs, crayon drawings on the wall, gentle lighting, safe and playful atmosphere, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\scenes\\counseling-room-kids.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 1000672,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "scene-rooftop": {
+      "timestamp": "2026-03-04T07:27:08.000912+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A school rooftop stairwell in Taiwan, concrete stairs, a small landing area, afternoon sunlight coming through a window, a backpack on the floor, slightly dusty and isolated feeling, but not dark or scary, showing a quiet hidden corner, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\scenes\\rooftop-stairwell.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 865693,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "scene-meeting-room": {
+      "timestamp": "2026-03-04T07:27:08.000912+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A formal school administrative meeting room in Taiwan, a rectangular table with several chairs, a whiteboard on the wall, fluorescent lighting, some binders and papers on the table, institutional but not cold, a window showing school grounds outside, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\scenes\\meeting-room.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 914468,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "scene-classroom": {
+      "timestamp": "2026-03-04T07:27:08.000912+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A typical Taiwanese elementary school classroom, rows of desks and chairs, blackboard at front, student artwork on walls, afternoon sunlight through large windows, warm and lively atmosphere, some backpacks hanging on chairs, aspect ratio 16:9, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\scenes\\classroom.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 946401,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-a-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing emotional crisis support, a gentle hand reaching out to a small curled-up figure, soft red and warm tones, symbolic of hope and connection, no explicit distress, focus on the reaching hand and warmth, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-a.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 820023,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-b-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing peer support against bullying, a group of school children with one standing slightly apart, warm orange tones, other children starting to reach toward the lone figure, symbolic of inclusion and belonging, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-b.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 986330,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-c-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing family dynamics, silhouettes of a family (parents and child) with gentle green tones, showing connection and tension through body language, a school building in the background, warm but complex emotions, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-c.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 801759,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-d-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing school avoidance, a student hesitating at a school doorway, sky blue tones, morning light, the school building looking large and overwhelming from the student's perspective, but with warm light inside, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-d.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 848963,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-e-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing gender identity and self-discovery, a student looking at their reflection with a gentle smile, rainbow-adjacent soft purple tones, symbolic of self-acceptance and exploration, warm and affirming mood, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-e.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 864152,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "module-f-banner": {
+      "timestamp": "2026-03-04T07:32:22.432762+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, Abstract illustration representing daily school life challenges, a student with a phone in one hand and a textbook in the other looking confused, soft pink tones, scattered everyday objects (phone, game controller, books, alarm clock), lighthearted but thoughtful mood, aspect ratio 3:2, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "3:2",
+      "image_size": "2K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\modules\\module-f.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 739172,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-a1-xiaoen": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A shy introverted Taiwanese junior high school girl (7th grade, age 13), wearing a school uniform with long sleeves pulled down to cover her hands, hugging a backpack to her chest, looking slightly downward with a nervous but curious expression, short black hair with bangs, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaoen.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 904298,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-a2-akai": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A tired exhausted Taiwanese junior high school boy (8th grade, age 14), wearing a wrinkled school uniform, dark circles under his eyes, messy short hair, slumped posture, looking at the ground with a blank empty expression, once cheerful but now drained, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\akai.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 886511,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-a3-xiaoyu": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A distressed Taiwanese junior high school girl (9th grade, age 15), high-achieving appearance but currently curled up and trembling, tear-streaked face, wearing school uniform, her phone dropped beside her, expressive eyes showing both pain and a plea for help, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaoyu.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 932925,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-a3b-zhangmom": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A worried anxious Taiwanese mother (early 40s), professional-looking but currently distressed, red eyes from crying, clutching her phone tightly, wearing business casual clothes, expression mixing anger fear and self-blame, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\zhang-mom.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 818913,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-b1-xiaoyu-boy": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A timid shy Taiwanese elementary school boy (5th grade, age 11), holding an old pencil case tightly, standing at a doorway peeking in nervously, wearing a slightly worn school uniform, polite bow posture, looking small and vulnerable, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaoyu-boy.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 845805,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-b2-xiaohan": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A social outgoing Taiwanese junior high school girl (8th grade, age 14), currently withdrawn wearing a face mask and oversized hoodie with hood up, hiding her appearance, body language showing shame and hurt, usually fashionable but now trying to be invisible, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaohan.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 824136,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-c1-xiaoan": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A gentle sensitive Taiwanese elementary school boy (4th grade, age 10), holding an old dinosaur stuffed toy on his lap, sitting in a counseling room with toys and picture books visible, big eyes that light up when seeing toys but also show worry, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaoan.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 946850,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-c2-xiaoxuan": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A wary vigilant Taiwanese elementary school boy (6th grade, age 12), jacket zipped all the way up defensively, alert watchful eyes, sitting stiffly with guarded body language, mature beyond his age, suspicious expression, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaoxuan.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 939354,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-d1-pinyan": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A perfectionist Taiwanese junior high school girl (7th grade, age 13), neatly dressed in school uniform but with tired exhausted expression, polite posture with hands on knees, empty hollow eyes despite proper appearance, once a top student now struggling, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\pinyan.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 811331,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-e1-xiaocheng": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A cheerful but currently nervous Taiwanese junior high school girl (8th grade, age 14), usually bright and popular, now fidgeting with her skirt hem, forced smile hiding anxiety, choir member, looking like she wants to say something important but is scared, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaocheng.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 883117,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-f1-xiaojie": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A bored lazy Taiwanese junior high school boy (8th grade, age 14), slouching in a chair with a 'whatever' attitude, backpack thrown on the ground, messy hair, school uniform untucked, yawning or looking at the ceiling with disinterest, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xiaojie-f.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 907065,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-f2-xinyu": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A sensitive shy Taiwanese junior high school girl (7th grade, age 13), messy hair and red puffy eyes from crying, clutching at her school skirt hem nervously, looking fragile and insecure, someone whose phone is her lifeline to social connections, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\xinyu.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 823497,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    },
+    "char-f3-dajun": {
+      "timestamp": "2026-03-04T07:40:03.104690+00:00",
+      "style": "warm_anime",
+      "prompt": "Warm anime-style illustration, soft watercolor tones, gentle pastel colors, Studio Ghibli inspired warmth, clean lines, educational setting, A defiant rebellious Taiwanese junior high school boy (9th grade, age 15), arms crossed with a challenging smirk, school uniform worn messily on purpose, tall and intimidating posture, but with eyes that show vulnerability underneath the tough exterior, aspect ratio 1:1, high quality illustration, warm lighting, inviting atmosphere, no text, no watermark",
+      "negative": "photorealistic, 3D render, dark, horror, gore, violent, sexual, deformed hands, extra fingers",
+      "aspect_ratio": "1:1",
+      "image_size": "1K",
+      "output_path": "C:\\AITEST\\CounselorSim\\web\\public\\images\\characters\\dajun.png",
+      "result": {
+        "success": true,
+        "error": null,
+        "file_size_bytes": 858350,
+        "mime_type": "image/jpeg",
+        "blocked": false
+      }
+    }
+  },
+  "last_run": {
+    "timestamp": "2026-03-04T07:47:14.520320+00:00",
+    "style": "warm_anime",
+    "total": 1,
+    "success": 1,
+    "failed": 0,
+    "skipped": 0
+  }
+}

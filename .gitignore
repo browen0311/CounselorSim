@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment
+.env*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.tsbuildinfo
+
+# Generated temp files
+tmp-*.html
+*.log
+
+# External reference projects (large, not our code)
+輔導系統外部專案_參考借鑒用/
+
+# Claude Code memory (private per-user)
+.claude/
