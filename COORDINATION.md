@@ -1,8 +1,10 @@
 # 輔你同行 CounselorSim — 多 Agent 協作總控文件
 
-> **更新日期**：2026-03-03 (Phase 4)
+> **更新日期**：2026-03-12 (Phase 5 — 最終衝刺)
 > **截止日期**：2026-03-18 17:00
-> **專案階段**：Phase 4 — 功能擴充 + 競賽準備
+> **專案階段**：Phase 5 — 部署完成 + 最後修正
+> **GitHub**：https://github.com/browen0311/CounselorSim (private)
+> **Vercel**：https://web-lake-two-21.vercel.app
 > **重要**：所有 Agent 在開始開發前必須先讀本文件。
 
 ---
@@ -63,7 +65,7 @@ web/src/
 ├── data/
 │   ├── modules.ts           # ✅ 模組定義
 │   ├── evaluation-criteria.ts # ✅ 評量標準
-│   └── scenarios/           # ✅ 情境資料（A-F 全部完成，共 36 個情境）
+│   └── scenarios/           # ✅ 情境資料（A-G 全部完成，共 54 個情境）
 ├── hooks/
 │   ├── use-chat-session.ts  # ✅ 聊天 session hook
 │   └── use-progress.ts      # ✅ 進度 hook
@@ -149,7 +151,7 @@ web/src/
 
 ### 品牌色
 - Primary: `bg-teal-600` (#0D9488)
-- Module A: `bg-red-500`, B: `bg-orange-500`, C: `bg-green-500`, D: `bg-sky-500`, E: `bg-purple-500`, F: `bg-pink-500`
+- Module A: `bg-red-500`, B: `bg-orange-500`, C: `bg-green-500`, D: `bg-sky-500`, E: `bg-purple-500`, F: `bg-pink-500`, G: `bg-teal-500`
 
 ### 聊天氣泡
 - 個案（左）: 白底 + `border-slate-200`，附圓形頭像（模組色背景）
@@ -323,7 +325,7 @@ const { init, saveResult, getProgress, isExtendedUnlocked, getTotalCompleted } =
 
 ---
 
-### Phase 4 — 部署 + 競賽準備
+### Phase 4 — 部署 + 競賽準備 ✅
 
 #### 🔴 必做（Critical Path）
 | ID | 任務 | Agent | 狀態 |
@@ -350,20 +352,35 @@ const { init, saveResult, getProgress, isExtendedUnlocked, getTotalCompleted } =
 | ID | 任務 | 狀態 |
 |----|------|------|
 | I20 | PWA 圖示生成（icon-192/512.png + apple-icon-180.png + favicon SVG） | ✅ 完成 |
-| I21 | metadata 情境數量修正（15/18→36，layout + 首頁全面更新） | ✅ 完成 |
-| I22 | 首頁 Module F 色碼缺失修正 + 「五大」→「六大」模組 | ✅ 完成 |
+| I21 | metadata 情境數量修正（15/18→54，layout + 首頁全面更新） | ✅ 完成 |
+| I22 | 首頁 Module F 色碼缺失修正 + 「五大」→「七大」模組 | ✅ 完成 |
 | I23 | 首頁視覺大改版（hero 背景圖 + 統計列 + 模組圖片卡 + 安全信任區） | ✅ 完成 |
 | I24 | Feedback 報告列印/PDF（列印按鈕 + @media print CSS + A4 排版） | ✅ 完成 |
 | I25 | 端對端抽測通過（A-1/C-1/F-1 evaluate + chat API 全部 200 OK） | ✅ 完成 |
 | I26 | npm 依賴清理 + build 驗證通過 | ✅ 完成 |
 
+#### Claude 完成（Phase 4.6 — 2026-03-10 Module G）
+| ID | 任務 | 狀態 |
+|----|------|------|
+| I27 | Module G 情境資料（18 個情境：人際友誼/學業生涯/師生校園） | ✅ 完成 |
+| I28 | 模組/型別/index/guide 頁更新（A-G 共 7 模組 54 情境） | ✅ 完成 |
+
+#### Claude 完成（Phase 5 — 2026-03-12 部署上線）
+| ID | 任務 | 狀態 |
+|----|------|------|
+| I29 | 求助卡系統 + Turbopack 模組解析修復 | ✅ 完成 |
+| I30 | 求助卡按鈕與送出按鈕對齊修正 | ✅ 完成 |
+| I31 | GitHub repo 建立 (browen0311/CounselorSim, private) | ✅ 完成 |
+| I32 | Vercel Production 部署 (web-lake-two-21.vercel.app) | ✅ 完成 |
+
 #### 📝 競賽提交清單（3/18 17:00 前）
+- [x] 系統線上網址 → https://web-lake-two-21.vercel.app
+- [x] GitHub repo → https://github.com/browen0311/CounselorSim
 - [ ] 線上報名表填寫
 - [ ] 簡報上傳（PPT/PDF）
 - [ ] Demo 影片上傳
 - [ ] 教師回饋文字（300 字）
 - [ ] 參賽切結書
-- [ ] 系統線上網址
 
 ---
 
