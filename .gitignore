@@ -21,6 +21,8 @@ nul
 # Generated temp files
 tmp-*.html
 *.log
+*.bak
+test-routes.mjs
 
 # External reference projects (large, not our code)
 輔導系統外部專案_參考借鑒用/
@@ -32,6 +34,27 @@ tmp-*.html
 CLAUDE.md
 codex.md
 .gemini/
+
+# Internal dev/planning docs (not needed in repo)
+DEVLOG.md
+NEXT-PHASE.md
+TASK-*.md
+start.bat
+docs/
+scripts/
+
+# Test & temp files in web/
+web/test-*.mjs
+web/all_models.txt
+web/DEPLOY.md
+web/docs/
+
+# Next.js default placeholder SVGs (unused)
+web/public/file.svg
+web/public/globe.svg
+web/public/next.svg
+web/public/vercel.svg
+web/public/window.svg
 
 # Claude Code memory (private per-user)
 .claude/
