@@ -40,7 +40,7 @@ export function useChatSession() {
             messages: currentSession.messages,
             hiddenValues: currentSession.currentValues,
             coachMode: currentSession.coachMode,
-            guidedMode: currentSession.guidedMode,
+            guidedMode: false,
             approach: currentSession.approach,
           }),
         })

@@ -12,6 +12,7 @@ import {
   OctagonAlert,
   ShieldAlert,
   Square,
+  Sparkles,
 } from 'lucide-react'
 import { getModule } from '@/data/modules'
 import { useChatSession } from '@/hooks/use-chat-session'
@@ -62,6 +63,8 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
 
   const [latestHint, setLatestHint] = useState<string | null>(null)
   const [suggestedResponses, setSuggestedResponses] = useState<string[]>([])
+  const [helpCardCount, setHelpCardCount] = useState(100)
+  const [isRequestingHelp, setIsRequestingHelp] = useState(false)
   const [chatBgId, setChatBgId] = useState<string>('none')
   const [showBgPicker, setShowBgPicker] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -122,6 +125,18 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
     shouldAutoScrollRef.current = distanceToBottom < 72
   }, [])
 
+  // Load help card count from localStorage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('helpCardCount')
+      if (stored !== null) {
+        setHelpCardCount(Math.max(0, parseInt(stored, 10) || 0))
+      }
+    } catch {
+      // localStorage not available
+    }
+  }, [])
+
   useEffect(() => {
     if (!currentSession?.coachMode) {
       setLatestHint(null)
@@ -147,6 +162,46 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
     frameId = requestAnimationFrame(keepFollowing)
     return () => cancelAnimationFrame(frameId)
   }, [isStreaming, scrollToBottom])
+
+  const handleHelpCard = useCallback(async () => {
+    const current = useSessionStore.getState().session
+    if (!current || current.scenarioId !== scenario.id || isStreaming || isRequestingHelp || helpCardCount <= 0) return
+
+    setIsRequestingHelp(true)
+    try {
+      const response = await fetch('/api/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scenarioId: current.scenarioId,
+          messages: current.messages,
+          hiddenValues: current.currentValues,
+          coachMode: false,
+          guidedMode: true,
+          approach: current.approach,
+        }),
+      })
+
+      if (!response.ok) throw new Error('Help card request failed')
+
+      const result = await response.json()
+      if (result.suggestedResponses && result.suggestedResponses.length > 0) {
+        setSuggestedResponses(result.suggestedResponses)
+        const newCount = helpCardCount - 1
+        setHelpCardCount(newCount)
+        try {
+          localStorage.setItem('helpCardCount', String(newCount))
+        } catch {
+          // localStorage not available
+        }
+      }
+    } catch (error) {
+      console.error('Help card failed:', error)
+      setErrorMessage('求助卡使用失敗，請稍後再試。')
+    } finally {
+      setIsRequestingHelp(false)
+    }
+  }, [scenario.id, isStreaming, isRequestingHelp, helpCardCount])
 
   const handleEndSession = useCallback(async () => {
     const current = useSessionStore.getState().session
@@ -215,12 +270,8 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
           setLatestHint(null)
         }
 
-        // Capture suggested responses for guided mode
-        if (activeSession.guidedMode && result.evaluation.suggestedResponses) {
-          setSuggestedResponses(result.evaluation.suggestedResponses)
-        } else {
-          setSuggestedResponses([])
-        }
+        // Clear any previous suggested responses after sending
+        setSuggestedResponses([])
 
         if (result.evaluation.triggerEvent === 'safety_alert') {
           addSystemMessage(SAFETY_ALERT_MESSAGE)
@@ -583,12 +634,12 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
               {currentSession.coachMode && latestHint && <CoachHint hint={latestHint} />}
             </div>
 
-            {/* Guided Response Options */}
-            {currentSession.guidedMode && suggestedResponses.length > 0 && !isStreaming && !isGeneratingFeedback && (
+            {/* Help Card Suggested Responses */}
+            {suggestedResponses.length > 0 && !isStreaming && !isGeneratingFeedback && (
               <div className="border-t border-purple-200 bg-purple-50/50 px-3 py-3 sm:px-4">
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-purple-600">
                   <HandHelping className="h-3.5 w-3.5" />
-                  選擇一個回應，或自行輸入：
+                  求助卡建議 — 選擇一個回應，或自行輸入：
                 </p>
                 <div className="flex flex-col gap-1.5">
                   {suggestedResponses.map((response, index) => (
@@ -609,13 +660,43 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
             )}
 
             <div className="border-t border-slate-200 bg-white px-3 py-3 sm:px-4">
-              <ChatInput
-                onSend={handleSend}
-                disabled={isStreaming || isGeneratingFeedback}
-                placeholder={currentSession.guidedMode && suggestedResponses.length > 0
-                  ? "也可以自己輸入回應..."
-                  : "輸入你的回應，按 Enter 送出（Shift+Enter 換行）"}
-              />
+              <div className="flex items-end gap-2">
+                <div className="flex-1">
+                  <ChatInput
+                    onSend={handleSend}
+                    disabled={isStreaming || isGeneratingFeedback}
+                    placeholder={suggestedResponses.length > 0
+                      ? "也可以自己輸入回應..."
+                      : "輸入你的回應，按 Enter 送出（Shift+Enter 換行）"}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void handleHelpCard()}
+                  disabled={isStreaming || isGeneratingFeedback || isRequestingHelp || helpCardCount <= 0 || suggestedResponses.length > 0 || currentSession.messages.length === 0}
+                  className={cn(
+                    "mb-0.5 flex flex-col items-center gap-0.5 rounded-lg border-2 px-3 py-2 text-xs font-medium transition-all",
+                    helpCardCount > 0 && !isRequestingHelp && suggestedResponses.length === 0
+                      ? "border-purple-300 bg-purple-50 text-purple-700 hover:border-purple-400 hover:bg-purple-100 active:scale-95"
+                      : "border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
+                  )}
+                  title={helpCardCount <= 0 ? "求助卡已用完" : `剩餘 ${helpCardCount} 次`}
+                  aria-label={`求助卡（剩餘 ${helpCardCount} 次）`}
+                >
+                  {isRequestingHelp ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )}
+                  <span>求助</span>
+                  <span className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[10px]",
+                    helpCardCount > 0 ? "bg-purple-200 text-purple-800" : "bg-slate-200 text-slate-500"
+                  )}>
+                    {helpCardCount}
+                  </span>
+                </button>
+              </div>
               <p aria-live="polite" className="mt-2 text-right text-xs text-slate-500">
                 回合 {currentSession.turnCount}/{currentSession.maxTurns}
               </p>

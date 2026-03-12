@@ -18,8 +18,6 @@ interface BriefingViewProps {
   scenario: Scenario
   coachMode: boolean
   onCoachModeChange: (enabled: boolean) => void
-  guidedMode: boolean
-  onGuidedModeChange: (enabled: boolean) => void
   approach: CounselingApproach
   onApproachChange: (approach: CounselingApproach) => void
   onStart: () => void
@@ -37,8 +35,6 @@ export function BriefingView({
   scenario,
   coachMode,
   onCoachModeChange,
-  guidedMode,
-  onGuidedModeChange,
   approach,
   onApproachChange,
   onStart,
@@ -214,39 +210,16 @@ export function BriefingView({
               </div>
             </div>
 
-            <div className={cn(
-              "rounded-xl border px-4 py-3",
-              guidedMode
-                ? "border-purple-200 bg-purple-50"
-                : "border-slate-200 bg-slate-50"
-            )}>
-              <div className="flex items-center justify-between gap-3">
-                <div className="space-y-1">
-                  <p className={cn(
-                    "flex items-center gap-2 font-semibold",
-                    guidedMode ? "text-purple-800" : "text-slate-700"
-                  )}>
-                    <HandHelping className="h-4 w-4" />
-                    引導選項模式
-                  </p>
-                  <p className={cn(
-                    "text-sm",
-                    guidedMode ? "text-purple-700" : "text-slate-500"
-                  )}>
-                    開啟後，每回合 AI 會提供 3 個建議回應供你選擇。
-                  </p>
-                </div>
-                <Switch
-                  checked={guidedMode}
-                  onCheckedChange={onGuidedModeChange}
-                  aria-label="切換引導選項模式"
-                />
-              </div>
-              {guidedMode && (
-                <p className="mt-2 rounded-lg bg-purple-100 px-3 py-2 text-xs leading-relaxed text-purple-600">
-                  ⚠️ 提醒：引導選項模式會降低練習效果。自己組織回應才能真正鍛鍊輔導能力，建議在熟悉系統操作後關閉此模式。
+            <div className="rounded-xl border border-purple-200 bg-purple-50/50 px-4 py-3">
+              <div className="space-y-1">
+                <p className="flex items-center gap-2 font-semibold text-purple-800">
+                  <HandHelping className="h-4 w-4" />
+                  求助卡
                 </p>
-              )}
+                <p className="text-sm text-purple-700">
+                  對話中不知道怎麼回應時，可以點擊「求助卡」按鈕，AI 會提供 3 個建議回應供你參考。每位使用者有 100 次免費使用機會。
+                </p>
+              </div>
             </div>
 
             <div className="space-y-3">

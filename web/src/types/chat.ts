@@ -94,7 +94,7 @@ export interface ChatSession {
   turnCount: number
   maxTurns: number            // 12/16/20 based on difficulty
   coachMode: boolean
-  guidedMode: boolean         // AI provides suggested response options
+  // guidedMode removed — replaced by on-demand 求助卡 (help card)
   approach: CounselingApproach
   currentRole: string         // Current character role
   status: SessionStatus

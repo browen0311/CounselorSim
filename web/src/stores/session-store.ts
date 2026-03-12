@@ -9,7 +9,7 @@ interface SessionState {
   isStreaming: boolean
 
   // Actions
-  startSession: (scenarioId: string, initialValues: HiddenValues, difficulty: Difficulty, coachMode: boolean, guidedMode: boolean, approach?: CounselingApproach) => void
+  startSession: (scenarioId: string, initialValues: HiddenValues, difficulty: Difficulty, coachMode: boolean, approach?: CounselingApproach) => void
   addUserMessage: (content: string) => void
   addAssistantMessage: (content: string, id?: string) => string | undefined
   addSystemMessage: (content: string) => void
@@ -18,7 +18,6 @@ interface SessionState {
   updateValues: (newValues: HiddenValues, reasoning?: string, matchedRule?: string) => void
   setStatus: (status: SessionStatus) => void
   setCoachMode: (enabled: boolean) => void
-  setGuidedMode: (enabled: boolean) => void
   setCurrentRole: (role: string) => void
   setStreaming: (streaming: boolean) => void
   endSession: () => void
@@ -29,7 +28,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   session: null,
   isStreaming: false,
 
-  startSession: (scenarioId, initialValues, difficulty, coachMode, guidedMode, approach = 'integrative') => {
+  startSession: (scenarioId, initialValues, difficulty, coachMode, approach = 'integrative') => {
     const session: ChatSession = {
       id: `session-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       scenarioId,
@@ -46,7 +45,6 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       turnCount: 0,
       maxTurns: getMaxTurns(difficulty),
       coachMode,
-      guidedMode,
       approach,
       currentRole: 'default',
       status: 'active',
@@ -175,12 +173,6 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     const { session } = get()
     if (!session) return
     set({ session: { ...session, coachMode: enabled } })
-  },
-
-  setGuidedMode: (enabled) => {
-    const { session } = get()
-    if (!session) return
-    set({ session: { ...session, guidedMode: enabled } })
   },
 
   setCurrentRole: (role) => {

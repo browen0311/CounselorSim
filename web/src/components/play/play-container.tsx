@@ -23,7 +23,6 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
   const { initialized, getProgress } = useProgress()
 
   const [coachMode, setCoachMode] = useState(true)
-  const [guidedMode, setGuidedMode] = useState(false)
   const [approach, setApproach] = useState<CounselingApproach>('integrative')
   const [feedbackReport, setFeedbackReport] = useState<FeedbackReport | null>(null)
 
@@ -41,7 +40,6 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
 
   useEffect(() => {
     setCoachMode(true)
-    setGuidedMode(false)
     setApproach('integrative')
     setFeedbackReport(null)
   }, [scenario.id])
@@ -67,7 +65,6 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
       scenario.initialValues,
       scenario.difficulty,
       coachMode,
-      guidedMode,
       approach
     )
   }
@@ -119,8 +116,6 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
             scenario={scenario}
             coachMode={coachMode}
             onCoachModeChange={setCoachMode}
-            guidedMode={guidedMode}
-            onGuidedModeChange={setGuidedMode}
             approach={approach}
             onApproachChange={setApproach}
             onStart={handleStart}
