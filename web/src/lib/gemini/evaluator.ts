@@ -1,5 +1,5 @@
 import type { Scenario } from '@/types/scenario'
-import type { ChatMessage } from '@/types/chat'
+import type { ChatMessage, CounselingApproach } from '@/types/chat'
 import type { HiddenValues } from '@/types/values'
 
 /**
@@ -21,7 +21,9 @@ export function buildEvaluationPrompt(
   scenario: Scenario,
   messages: ChatMessage[],
   hiddenValues: HiddenValues,
-  coachMode: boolean
+  coachMode: boolean,
+  approach: CounselingApproach = 'integrative',
+  guidedMode: boolean = false
 ): string {
   // 只保留規則的 ID、條件標題和數值（不包含描述文字）
   const rulesCompact = scenario.responseRules
@@ -36,6 +38,8 @@ export function buildEvaluationPrompt(
     ? `\n觸發 deep_disclosure：信任 ≥ ${scenario.deepDisclosure.trustThreshold} 且 開放 ≥ ${scenario.deepDisclosure.opennessThreshold}`
     : ''
 
+  const approachSection = getApproachPromptSection(approach)
+
   return `你是輔導晤談訓練系統的評估引擎。分析輔導老師最新的回應，判斷數值變化。
 
 ## 理論框架
@@ -44,6 +48,7 @@ export function buildEvaluationPrompt(
 - Carkhuff 同理回應層次（1969）：Level 1（忽略情緒）～ Level 5（引導覺察深層模式）
 - Hill 三階段助人模式：探索（建立關係）→ 洞察（重新框架）→ 行動（目標設定）
 請在 reasoning 中適時引用上述理論概念，例如「此回應達到 Carkhuff 第三層次的同理反映」或「符合 Hill 探索階段的開放式提問」。
+${approachSection}
 
 ## 個案
 代號 ${scenario.id}，${scenario.character.name}（${scenario.character.grade}，${scenario.character.gender}）
@@ -78,9 +83,47 @@ ${messages.map((m) => `${m.role === 'user' ? '老師' : '個案'}：${m.content}
   "reasoning": "1-2句評估理由",
   "triggerEvent": null 或 "deep_disclosure" 或 "safety_alert" 或 "ethics_warning",
   "actionTag": "empathy 或 open_question 或 closed_question 或 reflection 或 normalization 或 silence_respect 或 encouragement 或 psychoeducation 或 lecturing 或 labeling 或 premature_advice 或 topic_shift 或 self_disclosure 或 boundary_setting 或 other",
-  "actionTagLabel": "對應的中文標籤"${coachMode ? ',\n  "coachHint": "2-3句教練提示"' : ''}
+  "actionTagLabel": "對應的中文標籤"${coachMode ? ',\n  "coachHint": "2-3句教練提示"' : ''}${guidedMode ? ',\n  "suggestedResponses": ["建議回應1", "建議回應2", "建議回應3"]' : ''}
 }
-
+${guidedMode ? '\n## 建議回應規則\nsuggestedResponses 須提供 3 個不同品質的回應選項（字數各 15-40 字）：\n- 第 1 個：優質回應（運用同理反映或適當技巧，預期加分）\n- 第 2 個：中等回應（基本回應但可更好，預期持平或小幅變化）\n- 第 3 個：不當回應（常見錯誤示範如說教或過早建議，預期扣分）\n隨機排列順序，不要按品質排序。每個選項要自然、口語化，像真正的輔導老師會說的話。\n' : ''}
 規則：值域 -15~+10、數值 0-100、情緒>85 → safety_alert、完全保密承諾 → ethics_warning。
 reasoning 中須引用具體理論概念（Rogers/Carkhuff/Hill），不要只說「好」或「不好」。只回 JSON。`
+}
+
+function getApproachPromptSection(approach: CounselingApproach): string {
+  switch (approach) {
+    case 'person_centered':
+      return `
+## 本次練習取向：個人中心取向（Rogers）
+評估時特別加權以下面向：
+- 同理反映品質（Carkhuff 層次是否達到 Level 3+）
+- 無條件正向關懷（是否不帶評價地接納個案）
+- 真誠一致（是否以真實自我與個案互動）
+- 尊重沉默與個案節奏
+若老師展現上述技巧，額外加分（trust+3, openness+3）；若出現說教或過早建議，額外扣分（trust-3, openness-3）。`
+
+    case 'sfbt':
+      return `
+## 本次練習取向：焦點解決短期治療（SFBT）
+評估時特別加權以下面向：
+- 例外問句（Exception Questions）：「有沒有哪次情況比較好？」
+- 量尺問句（Scaling Questions）：「如果 1-10 分，現在你會給幾分？」
+- 奇蹟問句（Miracle Questions）：「如果明天醒來問題解決了，你會先注意到什麼？」
+- 讚美與賦能（Compliments）：肯定個案已有的資源和努力
+若老師運用上述技巧，額外加分（trust+3, openness+3）；若過度聚焦問題而非解決方案，額外扣分（openness-3）。`
+
+    case 'cbt':
+      return `
+## 本次練習取向：認知行為取向（CBT）
+評估時特別加權以下面向：
+- 蘇格拉底式提問（Socratic Questioning）：引導個案自行發現思考盲點
+- 自動化思考辨識（Identifying Automatic Thoughts）：幫助個案覺察負面自動化想法
+- 認知重構（Cognitive Restructuring）：協助個案用更平衡的觀點看待事件
+- 行為實驗設計（Behavioral Experiments）：規劃小步驟的行為改變嘗試
+若老師運用上述技巧，額外加分（trust+3, openness+3）；若忽略認知層面只做情緒支持，提示可加入認知探索。`
+
+    case 'integrative':
+    default:
+      return ''
+  }
 }

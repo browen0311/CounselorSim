@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ChatMessage, ChatSession, SessionStatus, EvaluationResult } from '@/types/chat'
+import type { ChatMessage, ChatSession, SessionStatus, EvaluationResult, CounselingApproach } from '@/types/chat'
 import type { HiddenValues, ValueSnapshot } from '@/types/values'
 import { getMaxTurns } from '@/lib/value-engine'
 import type { Difficulty } from '@/types/scenario'
@@ -9,7 +9,7 @@ interface SessionState {
   isStreaming: boolean
 
   // Actions
-  startSession: (scenarioId: string, initialValues: HiddenValues, difficulty: Difficulty, coachMode: boolean) => void
+  startSession: (scenarioId: string, initialValues: HiddenValues, difficulty: Difficulty, coachMode: boolean, guidedMode: boolean, approach?: CounselingApproach) => void
   addUserMessage: (content: string) => void
   addAssistantMessage: (content: string, id?: string) => string | undefined
   addSystemMessage: (content: string) => void
@@ -18,6 +18,7 @@ interface SessionState {
   updateValues: (newValues: HiddenValues, reasoning?: string, matchedRule?: string) => void
   setStatus: (status: SessionStatus) => void
   setCoachMode: (enabled: boolean) => void
+  setGuidedMode: (enabled: boolean) => void
   setCurrentRole: (role: string) => void
   setStreaming: (streaming: boolean) => void
   endSession: () => void
@@ -28,7 +29,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   session: null,
   isStreaming: false,
 
-  startSession: (scenarioId, initialValues, difficulty, coachMode) => {
+  startSession: (scenarioId, initialValues, difficulty, coachMode, guidedMode, approach = 'integrative') => {
     const session: ChatSession = {
       id: `session-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       scenarioId,
@@ -45,6 +46,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       turnCount: 0,
       maxTurns: getMaxTurns(difficulty),
       coachMode,
+      guidedMode,
+      approach,
       currentRole: 'default',
       status: 'active',
       evaluations: [],
@@ -172,6 +175,12 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     const { session } = get()
     if (!session) return
     set({ session: { ...session, coachMode: enabled } })
+  },
+
+  setGuidedMode: (enabled) => {
+    const { session } = get()
+    if (!session) return
+    set({ session: { ...session, guidedMode: enabled } })
   },
 
   setCurrentRole: (role) => {

@@ -28,12 +28,13 @@ export const metadata = {
 export default function GuidePage() {
   const getModuleColorClass = (moduleId: string) => {
     switch (moduleId) {
-      case 'A': return 'border-l-red-500'
-      case 'B': return 'border-l-orange-500'
-      case 'C': return 'border-l-green-500'
-      case 'D': return 'border-l-sky-500'
-      case 'E': return 'border-l-purple-500'
-      case 'F': return 'border-l-pink-500'
+      case 'A': return 'border-l-red-400'
+      case 'B': return 'border-l-orange-400'
+      case 'C': return 'border-l-green-400'
+      case 'D': return 'border-l-sky-400'
+      case 'E': return 'border-l-purple-400'
+      case 'F': return 'border-l-pink-400'
+      case 'G': return 'border-l-teal-400'
       default: return 'border-l-slate-400'
     }
   }
@@ -73,8 +74,8 @@ export default function GuidePage() {
                 <div className="flex items-start gap-3 p-3 rounded-lg bg-slate-50">
                   <Target className="w-5 h-5 text-teal-500 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-slate-800">36 個真實情境</p>
-                    <p className="text-sm text-slate-500">六大模組涵蓋自傷、霸凌、家庭、拒學、性別與學習適應議題。</p>
+                    <p className="font-medium text-slate-800">54 個真實情境</p>
+                    <p className="text-sm text-slate-500">七大模組涵蓋自傷、霸凌、家庭、拒學、性別、生活適應與人際成長議題。</p>
                   </div>
                 </div>
               </div>
@@ -137,7 +138,7 @@ export default function GuidePage() {
         <section className="mb-12">
           <div className="flex items-center gap-2 mb-6">
             <Target className="w-5 h-5 text-teal-600" />
-            <h2 className="text-2xl font-bold text-slate-800">六大練習模組</h2>
+            <h2 className="text-2xl font-bold text-slate-800">七大練習模組</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {MODULES.map((module) => (
@@ -148,7 +149,7 @@ export default function GuidePage() {
                       {module.id} {module.name}
                     </CardTitle>
                     <Badge variant="secondary" className="bg-slate-100 text-slate-500 text-[10px]">
-                      6 個情境
+                      {module.scenarios.length} 個情境
                     </Badge>
                   </div>
                 </CardHeader>

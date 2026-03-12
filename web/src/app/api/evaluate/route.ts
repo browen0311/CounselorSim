@@ -30,6 +30,8 @@ const requestSchema = z.object({
     crisis: z.number(),
   }),
   coachMode: z.boolean(),
+  guidedMode: z.boolean().default(false),
+  approach: z.enum(['integrative', 'person_centered', 'sfbt', 'cbt']).default('integrative'),
 })
 
 export async function POST(request: NextRequest) {
@@ -58,7 +60,9 @@ export async function POST(request: NextRequest) {
       scenario,
       parsed.messages as ChatMessage[],
       parsed.hiddenValues as HiddenValues,
-      parsed.coachMode
+      parsed.coachMode,
+      parsed.approach,
+      parsed.guidedMode
     )
     const prompt = sanitizePrompt(rawPrompt)
 
@@ -117,6 +121,7 @@ export async function POST(request: NextRequest) {
       coachHint: toOptionalString(evaluation.coachHint),
       actionTag: toActionTag(evaluation.actionTag),
       actionTagLabel: toOptionalString(evaluation.actionTagLabel),
+      suggestedResponses: toOptionalStringArray(evaluation.suggestedResponses),
     }
 
     return NextResponse.json(result)
@@ -158,6 +163,12 @@ function toNullableString(value: unknown): string | null {
 
 function toOptionalString(value: unknown): string | undefined {
   return typeof value === 'string' ? value : undefined
+}
+
+function toOptionalStringArray(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const strings = value.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+  return strings.length > 0 ? strings : undefined
 }
 
 const ACTION_TAG_SET: ReadonlySet<ActionTag> = new Set<ActionTag>([

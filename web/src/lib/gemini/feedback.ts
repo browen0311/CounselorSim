@@ -1,5 +1,5 @@
 import type { Scenario } from '@/types/scenario'
-import type { ChatMessage } from '@/types/chat'
+import type { ChatMessage, CounselingApproach } from '@/types/chat'
 import type { ValueSnapshot } from '@/types/values'
 import { EVALUATION_CRITERIA } from '@/data/evaluation-criteria'
 
@@ -8,7 +8,8 @@ export function buildFeedbackPrompt(
   messages: ChatMessage[],
   valueHistory: ValueSnapshot[],
   coachMode: boolean,
-  turnCount: number
+  turnCount: number,
+  approach: CounselingApproach = 'integrative'
 ): string {
   const applicableCriteria = EVALUATION_CRITERIA.filter(
     (c) => !c.applicableModules || c.applicableModules.includes(scenario.moduleId)
@@ -48,10 +49,11 @@ export function buildFeedbackPrompt(
 - **焦點解決短期治療**（SFBT）：例外問句、量尺問句、奇蹟問句
 - **認知行為治療**（CBT）：認知重構、自動化思考辨識
 在 comment、analysis、knowledgeNuggets 中適時使用這些理論術語，讓老師能連結理論與實務。
-
+${getFeedbackApproachSection(approach)}
 ## 情境資訊
 - 情境：${scenario.id} ${scenario.title}
 - 難度：${scenario.difficulty === 'beginner' ? '初階' : scenario.difficulty === 'intermediate' ? '中階' : '進階'}
+- 練習取向：${getApproachLabel(approach)}
 - 教練模式：${coachMode ? '開啟' : '關閉'}
 - 總回合數：${turnCount}
 - 訓練能力重點：${trainingFocus}
@@ -105,7 +107,8 @@ ${conversationLog}
   "knowledgeNuggets": [
     {
       "title": "知識點標題",
-      "content": "簡短的專業知識補充（2-3句）"
+      "content": "簡短的專業知識補充（2-3句）",
+      "theorySource": "Rogers 或 Carkhuff 或 Hill 或 SFBT 或 CBT"
     }
   ],
   "valueSummary": "用文字描述數值變化趨勢的摘要（3-4句）",
@@ -120,7 +123,7 @@ ${conversationLog}
 3. 每個「可改進」處都附「替代說法」
 4. 即使表現不佳也要找到值得肯定的地方（三明治法則）
 5. positiveHighlights 和 growthAreas 各至少 2 個，最多 4 個
-6. knowledgeNuggets 1-2 個，與本次表現弱項相關，須連結具體理論（如 Carkhuff 層次、Hill 階段、SFBT 技術）
+6. knowledgeNuggets 1-2 個，與本次表現弱項相關，須連結具體理論（如 Carkhuff 層次、Hill 階段、SFBT 技術），theorySource 必須標註此知識點的理論來源
 7. level 判定：90+ = excellent, 70-89 = good, 50-69 = developing, <50 = needs_work
 8. comment 中須引用理論概念（例：「此回應達到 Carkhuff 第三層次」「善用了 SFBT 的例外問句」「符合 Hill 探索階段的核心任務」）
 9. 只回傳 JSON，不要有其他文字`
@@ -130,4 +133,55 @@ function formatMessageRole(role: ChatMessage['role'], characterName: string): st
   if (role === 'user') return '【輔導老師】'
   if (role === 'assistant') return `【${characterName}】`
   return '【系統】'
+}
+
+function getApproachLabel(approach: CounselingApproach): string {
+  const labels: Record<CounselingApproach, string> = {
+    integrative: '整合取向',
+    person_centered: '個人中心取向（Rogers）',
+    sfbt: '焦點解決短期治療（SFBT）',
+    cbt: '認知行為取向（CBT）',
+  }
+  return labels[approach]
+}
+
+function getFeedbackApproachSection(approach: CounselingApproach): string {
+  switch (approach) {
+    case 'person_centered':
+      return `
+## 本次練習取向：個人中心取向（Rogers）
+撰寫回饋時請特別聚焦：
+- 同理反映品質（引用 Carkhuff 層次量表評估）
+- 無條件正向關懷的展現
+- 真誠一致的態度
+- 尊重個案節奏與沉默
+knowledgeNuggets 應以 Rogers 理論為主，theorySource 標註為「Rogers」。
+`
+
+    case 'sfbt':
+      return `
+## 本次練習取向：焦點解決短期治療（SFBT）
+撰寫回饋時請特別聚焦：
+- 是否運用例外問句、量尺問句、奇蹟問句
+- 是否展現讚美與賦能
+- 是否聚焦解決方案而非問題
+- 是否辨識個案已有的資源和成功經驗
+knowledgeNuggets 應以 SFBT 理論為主，theorySource 標註為「SFBT」。
+`
+
+    case 'cbt':
+      return `
+## 本次練習取向：認知行為取向（CBT）
+撰寫回饋時請特別聚焦：
+- 是否使用蘇格拉底式提問引導個案思考
+- 是否協助辨識自動化思考或認知扭曲
+- 是否嘗試認知重構
+- 是否設計行為實驗或行動計畫
+knowledgeNuggets 應以 CBT 理論為主，theorySource 標註為「CBT」。
+`
+
+    case 'integrative':
+    default:
+      return ''
+  }
 }

@@ -2,8 +2,14 @@
 
 import { motion } from 'motion/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import type { ActionTag } from '@/types/chat'
+import { ACTION_TAG_INFO } from '@/data/action-tag-info'
 
 interface ChatBubbleProps {
   role: 'user' | 'assistant'
@@ -102,6 +108,35 @@ function getActionTagClassName(actionTag: ActionTag): string {
   return 'bg-slate-100 text-slate-600'
 }
 
+function ActionTagBadge({ actionTag, actionTagLabel }: { actionTag: ActionTag; actionTagLabel: string }) {
+  const info = ACTION_TAG_INFO[actionTag]
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span
+          className={cn(
+            'mt-2 inline-flex cursor-help items-center rounded-full px-2 py-0.5 text-xs font-medium transition-opacity hover:opacity-80',
+            getActionTagClassName(actionTag)
+          )}
+        >
+          {actionTagLabel}
+        </span>
+      </TooltipTrigger>
+      <TooltipContent
+        side="bottom"
+        className="max-w-xs border border-slate-200 bg-white p-3 text-slate-800 shadow-lg"
+      >
+        <p className="text-sm font-semibold">{info.label}</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">{info.description}</p>
+        <p className="mt-1 text-xs italic text-slate-500">理論：{info.theory}</p>
+        {info.example !== '—' && (
+          <p className="mt-1 text-xs text-teal-700">範例：{info.example}</p>
+        )}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function ChatBubble({
   role,
   content,
@@ -127,14 +162,7 @@ export function ChatBubble({
         >
           <p className="whitespace-pre-wrap">{content}</p>
           {actionTag && actionTagLabel && (
-            <span
-              className={cn(
-                'mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium',
-                getActionTagClassName(actionTag)
-              )}
-            >
-              {actionTagLabel}
-            </span>
+            <ActionTagBadge actionTag={actionTag} actionTagLabel={actionTagLabel} />
           )}
         </div>
       </motion.div>

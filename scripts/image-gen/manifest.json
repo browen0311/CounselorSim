@@ -118,6 +118,87 @@
       "output": "web/public/images/characters/dajun.jpg",
       "aspect_ratio": "1:1",
       "image_size": "1K"
+    },
+    {
+      "id": "char-g1-xiaoxuan",
+      "name": "小萱",
+      "scenarios": ["G-1", "G-1b"],
+      "prompt": "A sensitive Taiwanese elementary school girl (5th grade, age 11), sitting alone on a bench looking at her phone with a sad expression, her two best friends walked away, wearing school uniform with a cute hair clip, fidgeting with her school bag strap, eyes showing loneliness and confusion about friendship changes",
+      "output": "web/public/images/characters/xiaoxuan-g.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g2-zhixiang",
+      "name": "志翔",
+      "scenarios": ["G-2", "G-2b"],
+      "prompt": "A tense frustrated Taiwanese junior high school boy (7th grade, age 13), sitting with arms folded tightly, jaw clenched, wearing school uniform, looking away with an annoyed expression, just had a conflict with a classmate over group work, trying to look tough but clearly upset inside",
+      "output": "web/public/images/characters/zhixiang.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g3-pinxuan",
+      "name": "品萱",
+      "scenarios": ["G-3", "G-3b"],
+      "prompt": "A quiet withdrawn Taiwanese junior high school girl (8th grade, age 14), sitting in a corner of the counseling room hugging her knees, long hair covering part of her face, wearing school uniform, looking down at the floor, radiating loneliness and a desire to connect but not knowing how",
+      "output": "web/public/images/characters/pinxuan.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g4-youchen",
+      "name": "宥辰",
+      "scenarios": ["G-4", "G-4b"],
+      "prompt": "An anxious worried Taiwanese elementary school boy (6th grade, age 12), biting his lip and clutching a test paper face-down, wearing school uniform, dark circles under eyes from studying late, body language showing pressure and fear of failure, a heavy backpack beside him",
+      "output": "web/public/images/characters/youchen.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g5-yating",
+      "name": "雅婷",
+      "scenarios": ["G-5", "G-5b"],
+      "prompt": "A conflicted Taiwanese junior high school girl (9th grade, age 15), sitting with a career aptitude test form in her hands, looking confused and overwhelmed, wearing school uniform, expression showing uncertainty about the future, torn between her own interests and family expectations",
+      "output": "web/public/images/characters/yating.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g6-chengen",
+      "name": "承恩",
+      "scenarios": ["G-6", "G-6b"],
+      "prompt": "An exhausted Taiwanese junior high school boy (8th grade, age 14), head resting on his arms on a desk, multiple cram school textbooks stacked beside him, wearing school uniform loosely, looking drained and overwhelmed, wanting to stop but afraid to disappoint his parents",
+      "output": "web/public/images/characters/chengen.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g7-jiaqi",
+      "name": "佳琪",
+      "scenarios": ["G-7", "G-7b"],
+      "prompt": "A pouty indignant Taiwanese elementary school girl (5th grade, age 11), arms crossed with a frustrated frown, sitting upright in a chair looking defiant, wearing school uniform with a ponytail, feeling that teachers are unfair and play favorites, eyes showing hurt beneath the anger",
+      "output": "web/public/images/characters/jiaqi.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g8-boyu",
+      "name": "柏宇",
+      "scenarios": ["G-8", "G-8b"],
+      "prompt": "A shy nervous Taiwanese junior high school boy (7th grade, age 13), standing awkwardly near a classroom door, wearing a new school uniform that still looks stiff, holding a school map, looking lost and uncomfortable, recently transferred and does not know anyone yet",
+      "output": "web/public/images/characters/boyu.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    },
+    {
+      "id": "char-g9-zhiqing",
+      "name": "芷晴",
+      "scenarios": ["G-9", "G-9b"],
+      "prompt": "A nostalgic emotional Taiwanese elementary school girl (6th grade, age 12), sitting with a graduation photo in her hands, eyes slightly teary, wearing school uniform, looking both scared and excited about graduating, a box of small farewell gifts from friends on the desk beside her",
+      "output": "web/public/images/characters/zhiqing.jpg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
     }
   ],
 
@@ -210,6 +291,14 @@
       "name": "Module F 橫幅",
       "prompt": "Abstract illustration representing daily school life challenges, a student with a phone in one hand and a textbook in the other looking confused, soft pink tones, scattered everyday objects (phone, game controller, books, alarm clock), lighthearted but thoughtful mood",
       "output": "web/public/images/modules/module-f.jpg",
+      "aspect_ratio": "3:2",
+      "image_size": "2K"
+    },
+    {
+      "id": "module-g-banner",
+      "name": "Module G 橫幅",
+      "prompt": "Abstract illustration representing learning adaptation and interpersonal growth, students studying together at a table with books and notebooks, soft teal tones, one student helping another, friendship bracelets and sticky notes, warm and encouraging academic atmosphere",
+      "output": "web/public/images/modules/module-g.jpg",
       "aspect_ratio": "3:2",
       "image_size": "2K"
     }

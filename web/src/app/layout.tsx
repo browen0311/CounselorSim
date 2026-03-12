@@ -13,11 +13,11 @@ const notoSansTC = Noto_Sans_TC({
 export const metadata: Metadata = {
   title: '輔你同行 CounselorSim — AI 輔導晤談演練系統',
   description:
-    '專為臺灣國中小輔導教師設計的 AI 晤談模擬演練系統。6 大模組、36 個貼近教育現場的情境、即時回應的虛擬個案、溫暖具體的回饋報告。',
+    '專為臺灣國中小輔導教師設計的 AI 晤談模擬演練系統。7 大模組、54 個貼近教育現場的情境、即時回應的虛擬個案、溫暖具體的回饋報告。',
   keywords: ['輔導', '晤談', '演練', 'AI', '教師', '諮商', '模擬', 'CounselorSim'],
   openGraph: {
     title: '輔你同行 CounselorSim',
-    description: '專為臺灣國中小輔導教師設計的 AI 晤談模擬演練系統。6 大模組、36 個情境，打開瀏覽器即可開始練習。',
+    description: '專為臺灣國中小輔導教師設計的 AI 晤談模擬演練系統。7 大模組、54 個情境，打開瀏覽器即可開始練習。',
     siteName: '輔你同行 CounselorSim',
     locale: 'zh_TW',
     type: 'website',

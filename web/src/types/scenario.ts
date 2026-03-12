@@ -1,6 +1,6 @@
 import type { HiddenValues } from './values'
 
-export type ModuleId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+export type ModuleId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G'
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
 export interface Module {

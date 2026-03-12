@@ -20,6 +20,7 @@ export interface KnowledgeNugget {
   title: string
   content: string
   icon?: string
+  theorySource?: string // 理論來源標籤（Rogers / Carkhuff / Hill / SFBT / CBT）
 }
 
 export interface FeedbackReport {
@@ -28,6 +29,7 @@ export interface FeedbackReport {
   scenarioTitle: string
   difficulty: string
   coachMode: boolean
+  approach?: string
   turnCount: number
   date: string
 

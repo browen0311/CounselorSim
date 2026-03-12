@@ -14,6 +14,7 @@ async function loadAllScenarios(): Promise<Scenario[]> {
     { SCENARIOS_D },
     { SCENARIOS_E },
     { SCENARIOS_F },
+    { SCENARIOS_G },
   ] = await Promise.all([
     import('./scenarios-a'),
     import('./scenarios-b'),
@@ -21,6 +22,7 @@ async function loadAllScenarios(): Promise<Scenario[]> {
     import('./scenarios-d'),
     import('./scenarios-e'),
     import('./scenarios-f'),
+    import('./scenarios-g'),
   ])
 
   _allScenarios = [
@@ -30,6 +32,7 @@ async function loadAllScenarios(): Promise<Scenario[]> {
     ...SCENARIOS_D,
     ...SCENARIOS_E,
     ...SCENARIOS_F,
+    ...SCENARIOS_G,
   ]
   return _allScenarios
 }

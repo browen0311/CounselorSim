@@ -38,6 +38,7 @@ const requestSchema = z.object({
   ),
   coachMode: z.boolean(),
   turnCount: z.number(),
+  approach: z.enum(['integrative', 'person_centered', 'sfbt', 'cbt']).default('integrative'),
 })
 
 export async function POST(request: NextRequest) {
@@ -67,7 +68,8 @@ export async function POST(request: NextRequest) {
       parsed.messages as ChatMessage[],
       parsed.valueHistory as ValueSnapshot[],
       parsed.coachMode,
-      parsed.turnCount
+      parsed.turnCount,
+      parsed.approach
     )
     const prompt = sanitizePrompt(rawPrompt)
 
@@ -122,6 +124,7 @@ export async function POST(request: NextRequest) {
             ? '中階'
             : '進階',
       coachMode: parsed.coachMode,
+      approach: parsed.approach,
       turnCount: parsed.turnCount,
       date: new Date().toISOString().split('T')[0],
       ...feedback,

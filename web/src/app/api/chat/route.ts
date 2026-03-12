@@ -43,6 +43,7 @@ const requestSchema = z.object({
   }),
   coachMode: z.boolean(),
   currentRole: z.string().default('default'),
+  approach: z.enum(['integrative', 'person_centered', 'sfbt', 'cbt']).default('integrative'),
 })
 
 export async function POST(request: NextRequest) {

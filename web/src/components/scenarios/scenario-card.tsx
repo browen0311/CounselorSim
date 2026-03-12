@@ -39,22 +39,24 @@ export function ScenarioCard({ scenario, module }: ScenarioCardProps) {
   }
 
   const moduleColorClass = {
-    'A': 'bg-red-500',
-    'B': 'bg-orange-500',
-    'C': 'bg-green-500',
-    'D': 'bg-sky-500',
-    'E': 'bg-purple-500',
-    'F': 'bg-rose-500',
-  }[module.id] || 'bg-slate-500'
+    'A': 'bg-red-400',
+    'B': 'bg-orange-400',
+    'C': 'bg-green-400',
+    'D': 'bg-sky-400',
+    'E': 'bg-purple-400',
+    'F': 'bg-rose-400',
+    'G': 'bg-teal-400',
+  }[module.id] || 'bg-slate-400'
 
   const hoverBorderClass = {
-    'A': 'hover:border-l-red-500',
-    'B': 'hover:border-l-orange-500',
-    'C': 'hover:border-l-green-500',
-    'D': 'hover:border-l-sky-500',
-    'E': 'hover:border-l-purple-500',
-    'F': 'hover:border-l-rose-500',
-  }[module.id] || 'hover:border-l-teal-500'
+    'A': 'hover:border-l-red-400',
+    'B': 'hover:border-l-orange-400',
+    'C': 'hover:border-l-green-400',
+    'D': 'hover:border-l-sky-400',
+    'E': 'hover:border-l-purple-400',
+    'F': 'hover:border-l-rose-400',
+    'G': 'hover:border-l-teal-400',
+  }[module.id] || 'hover:border-l-teal-400'
 
   const content = (
     <Card className={cn(
@@ -89,14 +91,14 @@ export function ScenarioCard({ scenario, module }: ScenarioCardProps) {
                   {scenario.title}
                 </h3>
               </div>
-              <Badge variant="secondary" className="bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0 shrink-0">
+              <Badge variant="secondary" className="bg-slate-100 text-slate-600 text-xs px-1.5 py-0 shrink-0">
                 {getDifficultyStars(scenario.difficulty)} {getDifficultyLabel(scenario.difficulty)}
               </Badge>
             </div>
             
             {/* Added Description/Objective */}
             {scenario.briefing?.objective && (
-              <p className="text-xs text-slate-500 line-clamp-1">
+              <p className="text-sm text-slate-500 line-clamp-1">
                 {scenario.briefing.objective}
               </p>
             )}
@@ -109,11 +111,11 @@ export function ScenarioCard({ scenario, module }: ScenarioCardProps) {
                 <span>完成基礎情境後解鎖</span>
               </div>
             ) : progress && progress.attempts > 0 ? (
-              <Badge className="bg-teal-100 text-teal-700 border-teal-200 hover:bg-teal-100 text-[11px]">
+              <Badge className="bg-teal-100 text-teal-700 border-teal-200 hover:bg-teal-100 text-xs">
                 最高分：{progress.bestScore}
               </Badge>
             ) : (
-              <span className="text-slate-400 text-[11px]">尚未嘗試</span>
+              <span className="text-slate-400 text-xs">尚未嘗試</span>
             )}
           </div>
         </div>

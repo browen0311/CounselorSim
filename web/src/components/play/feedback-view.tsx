@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'motion/react'
 import { ArrowRight, Home, Loader2, Printer, RotateCcw } from 'lucide-react'
 import { FEEDBACK_LEVEL_COLORS, FEEDBACK_LEVEL_LABELS, type FeedbackReport } from '@/types/feedback'
+import { APPROACH_META, type CounselingApproach } from '@/types/chat'
 import type { Scenario } from '@/types/scenario'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -101,9 +102,15 @@ export function FeedbackView({ scenario, report, onRestart }: FeedbackViewProps)
                   {report.date}
                 </Badge>
               </div>
-              <p className="text-sm text-slate-600">
-                {scenario.id} {report.scenarioTitle} ｜ {report.difficulty} ｜ 回合：{report.turnCount}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+                <span>{scenario.id} {report.scenarioTitle} ｜ {report.difficulty} ｜ 回合：{report.turnCount}</span>
+                {report.approach && report.approach in APPROACH_META && (
+                  <Badge variant="outline" className="border-teal-200 bg-teal-50 text-xs text-teal-700">
+                    {APPROACH_META[report.approach as CounselingApproach].icon}{' '}
+                    {APPROACH_META[report.approach as CounselingApproach].label}
+                  </Badge>
+                )}
+              </div>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-4">
@@ -221,6 +228,11 @@ export function FeedbackView({ scenario, report, onRestart }: FeedbackViewProps)
                   <summary className="cursor-pointer list-none text-sm font-semibold text-slate-800">
                     <span className="mr-1">{nugget.icon ?? '📘'}</span>
                     {nugget.title}
+                    {nugget.theorySource && (
+                      <span className="ml-2 inline-flex items-center rounded-full border border-purple-200 bg-purple-50 px-1.5 py-0 text-[10px] font-medium text-purple-700">
+                        {nugget.theorySource}
+                      </span>
+                    )}
                   </summary>
                   <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
                     {nugget.content}

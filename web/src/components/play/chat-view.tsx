@@ -1,10 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   AlertCircle,
   Flag,
+  HandHelping,
+  ImageIcon,
   Loader2,
   OctagonAlert,
   ShieldAlert,
@@ -35,6 +38,14 @@ import { ChatInput } from '@/components/play/chat-input'
 import { CoachHint } from '@/components/play/coach-hint'
 import { ValueDashboard } from '@/components/play/value-dashboard'
 
+const CHAT_BACKGROUNDS = [
+  { id: 'none', label: '無', src: '' },
+  { id: 'counseling-room', label: '輔導室', src: '/images/scenes/counseling-room.jpg' },
+  { id: 'counseling-room-kids', label: '兒童輔導室', src: '/images/scenes/counseling-room-kids.jpg' },
+  { id: 'classroom', label: '教室', src: '/images/scenes/classroom.jpg' },
+  { id: 'meeting-room', label: '會議室', src: '/images/scenes/meeting-room.jpg' },
+] as const
+
 interface ChatViewProps {
   scenario: Scenario
   onFeedbackReady: (report: FeedbackReport) => void
@@ -50,6 +61,9 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
   const saveResult = useProgressStore((state) => state.saveResult)
 
   const [latestHint, setLatestHint] = useState<string | null>(null)
+  const [suggestedResponses, setSuggestedResponses] = useState<string[]>([])
+  const [chatBgId, setChatBgId] = useState<string>('none')
+  const [showBgPicker, setShowBgPicker] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isGeneratingFeedback, setIsGeneratingFeedback] = useState(false)
   const [showEndConfirm, setShowEndConfirm] = useState(false)
@@ -117,7 +131,7 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
   useEffect(() => {
     if (!shouldAutoScrollRef.current) return
     scrollToBottom('smooth')
-  }, [messages, isStreaming, latestHint, scrollToBottom])
+  }, [messages, isStreaming, latestHint, suggestedResponses, scrollToBottom])
 
   useEffect(() => {
     if (!isStreaming) return
@@ -155,6 +169,7 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
           valueHistory: current.valueHistory,
           coachMode: current.coachMode,
           turnCount: current.turnCount,
+          approach: current.approach,
         }),
       })
 
@@ -187,6 +202,7 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
     async (content: string) => {
       setErrorMessage(null)
       setShowRetryFeedback(false)
+      setSuggestedResponses([])
 
       try {
         const result = await sendMessage(content)
@@ -197,6 +213,13 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
           setLatestHint(result.evaluation.coachHint ?? null)
         } else {
           setLatestHint(null)
+        }
+
+        // Capture suggested responses for guided mode
+        if (activeSession.guidedMode && result.evaluation.suggestedResponses) {
+          setSuggestedResponses(result.evaluation.suggestedResponses)
+        } else {
+          setSuggestedResponses([])
         }
 
         if (result.evaluation.triggerEvent === 'safety_alert') {
@@ -403,14 +426,54 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
               <span>
                 回合 {currentTurn} / {maxTurns}
               </span>
-              <div className="h-1.5 w-32 overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className={cn(
-                    'h-full rounded-full transition-all duration-300',
-                    isNearTurnLimit ? 'bg-amber-500' : 'bg-teal-500'
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setShowBgPicker(!showBgPicker)}
+                    className={cn(
+                      "flex items-center gap-1 rounded px-1.5 py-0.5 text-xs transition-colors",
+                      chatBgId !== 'none'
+                        ? "bg-teal-100 text-teal-700"
+                        : "text-slate-400 hover:text-slate-600"
+                    )}
+                    aria-label="切換聊天室背景"
+                  >
+                    <ImageIcon className="h-3 w-3" />
+                    背景
+                  </button>
+                  {showBgPicker && (
+                    <div className="absolute right-0 top-full z-20 mt-1 flex flex-col gap-1 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+                      {CHAT_BACKGROUNDS.map((bg) => (
+                        <button
+                          key={bg.id}
+                          type="button"
+                          onClick={() => {
+                            setChatBgId(bg.id)
+                            setShowBgPicker(false)
+                          }}
+                          className={cn(
+                            "whitespace-nowrap rounded px-3 py-1.5 text-left text-xs transition-colors",
+                            chatBgId === bg.id
+                              ? "bg-teal-50 font-medium text-teal-700"
+                              : "text-slate-600 hover:bg-slate-50"
+                          )}
+                        >
+                          {bg.label}
+                        </button>
+                      ))}
+                    </div>
                   )}
-                  style={{ width: `${progressPercent}%` }}
-                />
+                </div>
+                <div className="h-1.5 w-32 overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={cn(
+                      'h-full rounded-full transition-all duration-300',
+                      isNearTurnLimit ? 'bg-amber-500' : 'bg-teal-500'
+                    )}
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
               </div>
             </div>
             <div
@@ -419,8 +482,20 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
               role="log"
               aria-live="polite"
               aria-label="對話訊息"
-              className="flex-1 space-y-4 overflow-y-auto bg-slate-50 px-4 py-4 sm:px-6"
+              className="relative flex-1 space-y-4 overflow-y-auto bg-slate-50 px-4 py-4 sm:px-6"
             >
+              {chatBgId !== 'none' && (
+                <>
+                  <Image
+                    src={CHAT_BACKGROUNDS.find((bg) => bg.id === chatBgId)?.src ?? ''}
+                    alt=""
+                    fill
+                    className="pointer-events-none object-cover"
+                    aria-hidden="true"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-white/75" aria-hidden="true" />
+                </>
+              )}
               {messages.length === 0 && (
                 <div className="rounded-xl border border-slate-200 bg-white p-4">
                   <p className="text-xs font-medium tracking-wide text-slate-500">
@@ -508,11 +583,38 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
               {currentSession.coachMode && latestHint && <CoachHint hint={latestHint} />}
             </div>
 
+            {/* Guided Response Options */}
+            {currentSession.guidedMode && suggestedResponses.length > 0 && !isStreaming && !isGeneratingFeedback && (
+              <div className="border-t border-purple-200 bg-purple-50/50 px-3 py-3 sm:px-4">
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-purple-600">
+                  <HandHelping className="h-3.5 w-3.5" />
+                  選擇一個回應，或自行輸入：
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {suggestedResponses.map((response, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      className="rounded-lg border border-purple-200 bg-white px-3 py-2 text-left text-sm leading-relaxed text-slate-700 transition-all hover:border-purple-400 hover:bg-purple-50 hover:text-purple-900 active:scale-[0.99]"
+                      onClick={() => {
+                        setSuggestedResponses([])
+                        void handleSend(response)
+                      }}
+                    >
+                      {response}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="border-t border-slate-200 bg-white px-3 py-3 sm:px-4">
               <ChatInput
                 onSend={handleSend}
                 disabled={isStreaming || isGeneratingFeedback}
-                placeholder="輸入你的回應，按 Enter 送出（Shift+Enter 換行）"
+                placeholder={currentSession.guidedMode && suggestedResponses.length > 0
+                  ? "也可以自己輸入回應..."
+                  : "輸入你的回應，按 Enter 送出（Shift+Enter 換行）"}
               />
               <p aria-live="polite" className="mt-2 text-right text-xs text-slate-500">
                 回合 {currentSession.turnCount}/{currentSession.maxTurns}

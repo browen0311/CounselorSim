@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { FeedbackReport } from '@/types/feedback'
 import type { Scenario } from '@/types/scenario'
+import type { CounselingApproach } from '@/types/chat'
 import { useProgress } from '@/hooks/use-progress'
 import { useSessionStore } from '@/stores/session-store'
 import { BriefingView } from '@/components/play/briefing-view'
@@ -22,6 +23,8 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
   const { initialized, getProgress } = useProgress()
 
   const [coachMode, setCoachMode] = useState(true)
+  const [guidedMode, setGuidedMode] = useState(false)
+  const [approach, setApproach] = useState<CounselingApproach>('integrative')
   const [feedbackReport, setFeedbackReport] = useState<FeedbackReport | null>(null)
 
   const currentSession = session?.scenarioId === scenario.id ? session : null
@@ -38,6 +41,8 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
 
   useEffect(() => {
     setCoachMode(true)
+    setGuidedMode(false)
+    setApproach('integrative')
     setFeedbackReport(null)
   }, [scenario.id])
 
@@ -61,7 +66,9 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
       scenario.id,
       scenario.initialValues,
       scenario.difficulty,
-      coachMode
+      coachMode,
+      guidedMode,
+      approach
     )
   }
 
@@ -112,6 +119,10 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
             scenario={scenario}
             coachMode={coachMode}
             onCoachModeChange={setCoachMode}
+            guidedMode={guidedMode}
+            onGuidedModeChange={setGuidedMode}
+            approach={approach}
+            onApproachChange={setApproach}
             onStart={handleStart}
           />
         </motion.div>

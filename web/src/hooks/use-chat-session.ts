@@ -40,6 +40,8 @@ export function useChatSession() {
             messages: currentSession.messages,
             hiddenValues: currentSession.currentValues,
             coachMode: currentSession.coachMode,
+            guidedMode: currentSession.guidedMode,
+            approach: currentSession.approach,
           }),
         })
 
@@ -72,6 +74,7 @@ export function useChatSession() {
             evaluation,
             coachMode: currentSession.coachMode,
             currentRole: currentSession.currentRole,
+            approach: currentSession.approach,
           }),
           signal: abortControllerRef.current.signal,
         })

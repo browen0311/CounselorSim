@@ -28,6 +28,43 @@ export type ActionTag =
   | 'boundary_setting'        // 界線設定
   | 'other'                   // 其他
 
+/** 輔導取向 */
+export type CounselingApproach = 'integrative' | 'person_centered' | 'sfbt' | 'cbt'
+
+export interface ApproachMeta {
+  label: string
+  description: string
+  icon: string
+  keyTechniques: string[]
+}
+
+export const APPROACH_META: Record<CounselingApproach, ApproachMeta> = {
+  integrative: {
+    label: '整合取向',
+    description: '綜合運用各種技巧，不偏重特定理論。適合初學者與一般情境。',
+    icon: '🔄',
+    keyTechniques: ['同理反映', '開放式提問', '摘要反映', '正常化'],
+  },
+  person_centered: {
+    label: '個人中心取向',
+    description: '以 Carl Rogers 理論為核心，強調同理心、真誠一致、無條件正向關懷。',
+    icon: '💛',
+    keyTechniques: ['同理反映', '無條件接納', '真誠一致', '尊重沉默'],
+  },
+  sfbt: {
+    label: '焦點解決短期治療',
+    description: '聚焦解決方案而非問題。善用例外問句、量尺問句、奇蹟問句。',
+    icon: '🎯',
+    keyTechniques: ['例外問句', '量尺問句', '奇蹟問句', '讚美'],
+  },
+  cbt: {
+    label: '認知行為取向',
+    description: '辨識自動化思考，進行認知重構。幫助個案建立新的思考模式。',
+    icon: '🧠',
+    keyTechniques: ['蘇格拉底式提問', '認知重構', '自動化思考辨識', '行為實驗'],
+  },
+}
+
 export interface EvaluationResult {
   valueDelta: ValueDelta
   matchedRule: string | null
@@ -36,6 +73,7 @@ export interface EvaluationResult {
   coachHint?: string          // Only when coach mode is on
   actionTag?: ActionTag
   actionTagLabel?: string
+  suggestedResponses?: string[] // Only when guided mode is on (2-3 options)
 }
 
 export type TriggerEvent =
@@ -56,6 +94,8 @@ export interface ChatSession {
   turnCount: number
   maxTurns: number            // 12/16/20 based on difficulty
   coachMode: boolean
+  guidedMode: boolean         // AI provides suggested response options
+  approach: CounselingApproach
   currentRole: string         // Current character role
   status: SessionStatus
   evaluations: EvaluationResult[]
