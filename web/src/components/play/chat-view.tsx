@@ -660,43 +660,34 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
             )}
 
             <div className="border-t border-slate-200 bg-white px-3 py-3 sm:px-4">
-              <div className="flex items-end gap-2">
-                <div className="flex-1">
-                  <ChatInput
-                    onSend={handleSend}
-                    disabled={isStreaming || isGeneratingFeedback}
-                    placeholder={suggestedResponses.length > 0
-                      ? "也可以自己輸入回應..."
-                      : "輸入你的回應，按 Enter 送出（Shift+Enter 換行）"}
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void handleHelpCard()}
-                  disabled={isStreaming || isGeneratingFeedback || isRequestingHelp || helpCardCount <= 0 || suggestedResponses.length > 0 || currentSession.messages.length === 0}
-                  className={cn(
-                    "mb-0.5 flex flex-col items-center gap-0.5 rounded-lg border-2 px-3 py-2 text-xs font-medium transition-all",
-                    helpCardCount > 0 && !isRequestingHelp && suggestedResponses.length === 0
-                      ? "border-purple-300 bg-purple-50 text-purple-700 hover:border-purple-400 hover:bg-purple-100 active:scale-95"
-                      : "border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
-                  )}
-                  title={helpCardCount <= 0 ? "求助卡已用完" : `剩餘 ${helpCardCount} 次`}
-                  aria-label={`求助卡（剩餘 ${helpCardCount} 次）`}
-                >
-                  {isRequestingHelp ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Sparkles className="h-4 w-4" />
-                  )}
-                  <span>求助</span>
-                  <span className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[10px]",
-                    helpCardCount > 0 ? "bg-purple-200 text-purple-800" : "bg-slate-200 text-slate-500"
-                  )}>
-                    {helpCardCount}
-                  </span>
-                </button>
-              </div>
+              <ChatInput
+                onSend={handleSend}
+                disabled={isStreaming || isGeneratingFeedback}
+                placeholder={suggestedResponses.length > 0
+                  ? "也可以自己輸入回應..."
+                  : "輸入你的回應，按 Enter 送出（Shift+Enter 換行）"}
+                extraButton={
+                  <button
+                    type="button"
+                    onClick={() => void handleHelpCard()}
+                    disabled={isStreaming || isGeneratingFeedback || isRequestingHelp || helpCardCount <= 0 || suggestedResponses.length > 0 || currentSession.messages.length === 0}
+                    className={cn(
+                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 text-xs font-medium transition-all",
+                      helpCardCount > 0 && !isRequestingHelp && suggestedResponses.length === 0
+                        ? "border-purple-300 bg-purple-50 text-purple-700 hover:border-purple-400 hover:bg-purple-100 active:scale-95"
+                        : "border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
+                    )}
+                    title={helpCardCount <= 0 ? "求助卡已用完" : `求助卡（剩餘 ${helpCardCount} 次）`}
+                    aria-label={`求助卡（剩餘 ${helpCardCount} 次）`}
+                  >
+                    {isRequestingHelp ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Sparkles className="h-4 w-4" />
+                    )}
+                  </button>
+                }
+              />
               <p aria-live="polite" className="mt-2 text-right text-xs text-slate-500">
                 回合 {currentSession.turnCount}/{currentSession.maxTurns}
               </p>

@@ -12,12 +12,14 @@ interface ChatInputProps {
   onSend: (content: string) => void | Promise<void>
   disabled?: boolean
   placeholder?: string
+  extraButton?: React.ReactNode
 }
 
 export function ChatInput({
   onSend,
   disabled = false,
   placeholder = '輸入你的回應...',
+  extraButton,
 }: ChatInputProps) {
   const [content, setContent] = useState('')
   const charCount = content.length
@@ -57,10 +59,11 @@ export function ChatInput({
           {charCount}/{MAX_CHARS}
         </p>
       </div>
+      {extraButton}
       <Button
         type="button"
         size="icon"
-        className="h-10 w-10 rounded-full bg-teal-600 text-white hover:bg-teal-700"
+        className="h-10 w-10 shrink-0 rounded-full bg-teal-600 text-white hover:bg-teal-700"
         onClick={() => void handleSend()}
         disabled={disabled || content.trim().length === 0 || isOverLimit}
         aria-label="送出訊息"
