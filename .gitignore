@@ -24,11 +24,10 @@ tmp-*.html
 *.bak
 test-routes.mjs
 
-# External reference projects (large, not our code)
-輔導系統外部專案_參考借鑒用/
+
 
 # Competition materials & reference docs (private, not code)
-開發資料/
+競賽材料/
 
 # Agent instruction files (private per-project)
 CLAUDE.md
@@ -58,3 +57,10 @@ web/public/window.svg
 
 # Claude Code memory (private per-user)
 .claude/
+.spectra/
+openspec/.vector-search.db*
+
+# IDE 與 Spectra 工具暫存（不該進公開 repo）
+.agent/
+.agents/
+.cursorrules

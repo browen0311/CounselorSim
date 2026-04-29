@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { streamText } from 'ai'
 import { z } from 'zod'
-import { roleplayModel, counselorSafetySettings, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
+import { roleplayModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
 import { buildCharacterPrompt } from '@/lib/gemini/character'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
@@ -83,9 +83,7 @@ export async function POST(request: NextRequest) {
       system: COUNSELOR_SYSTEM_INSTRUCTION,
       prompt,
       temperature: 0.8,
-      providerOptions: {
-        google: { safetySettings: counselorSafetySettings },
-      },
+      providerOptions,
     })
 
     return result.toTextStreamResponse()

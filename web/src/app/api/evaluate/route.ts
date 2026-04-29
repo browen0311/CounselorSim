@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { generateText } from 'ai'
-import { evaluationModel, counselorSafetySettings, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
-import { buildEvaluationPrompt } from '@/lib/gemini/evaluator'
+import { evaluationModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
+import { buildEvaluationPrompt, buildHelpCardPrompt } from '@/lib/gemini/evaluator'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
 import { checkRateLimit } from '@/lib/rate-limit'
@@ -56,14 +56,22 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const rawPrompt = buildEvaluationPrompt(
-      scenario,
-      parsed.messages as ChatMessage[],
-      parsed.hiddenValues as HiddenValues,
-      parsed.coachMode,
-      parsed.approach,
-      parsed.guidedMode
-    )
+    // 求助卡走極簡 prompt：輸入/輸出都大幅縮短，延遲降到 ~3-5s
+    const rawPrompt = parsed.guidedMode
+      ? buildHelpCardPrompt(
+          scenario,
+          parsed.messages as ChatMessage[],
+          parsed.hiddenValues as HiddenValues,
+          parsed.approach
+        )
+      : buildEvaluationPrompt(
+          scenario,
+          parsed.messages as ChatMessage[],
+          parsed.hiddenValues as HiddenValues,
+          parsed.coachMode,
+          parsed.approach,
+          parsed.guidedMode
+        )
     const prompt = sanitizePrompt(rawPrompt)
 
     let text: string
@@ -72,9 +80,7 @@ export async function POST(request: NextRequest) {
         model: evaluationModel,
         system: COUNSELOR_SYSTEM_INSTRUCTION,
         prompt: prompt,
-        providerOptions: {
-          google: { safetySettings: counselorSafetySettings },
-        },
+        providerOptions,
       })
       text = resultText
     } catch (genError) {

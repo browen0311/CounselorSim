@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateText } from 'ai'
-import { evaluationModel, counselorSafetySettings, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
+import { evaluationModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
 import { buildEvaluationPrompt } from '@/lib/gemini/evaluator'
 import { buildCharacterPrompt } from '@/lib/gemini/character'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
@@ -89,9 +89,7 @@ async function testEvaluate(
       model: evaluationModel,
       system: COUNSELOR_SYSTEM_INSTRUCTION,
       prompt,
-      providerOptions: {
-        google: { safetySettings: counselorSafetySettings },
-      },
+      providerOptions,
     })
 
     result.success = true
@@ -135,9 +133,7 @@ async function testCharacter(
       model: evaluationModel,
       system: COUNSELOR_SYSTEM_INSTRUCTION,
       prompt,
-      providerOptions: {
-        google: { safetySettings: counselorSafetySettings },
-      },
+      providerOptions,
     })
 
     result.success = true

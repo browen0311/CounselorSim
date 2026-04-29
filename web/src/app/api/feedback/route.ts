@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { generateText } from 'ai'
-import { feedbackModel, counselorSafetySettings, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
+import { feedbackModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
 import { buildFeedbackPrompt } from '@/lib/gemini/feedback'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
@@ -79,9 +79,7 @@ export async function POST(request: NextRequest) {
         model: feedbackModel,
         system: COUNSELOR_SYSTEM_INSTRUCTION,
         prompt: prompt,
-        providerOptions: {
-          google: { safetySettings: counselorSafetySettings },
-        },
+        providerOptions,
       })
       text = resultText
     } catch (genError) {

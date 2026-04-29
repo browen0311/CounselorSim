@@ -90,6 +90,64 @@ ${guidedMode ? '\n## 建議回應規則\nsuggestedResponses 須提供 3 個不�
 reasoning 中須引用具體理論概念（Rogers/Carkhuff/Hill），不要只說「好」或「不好」。只回 JSON。`
 }
 
+/**
+ * 求助卡專用極簡 prompt — 只生成 suggestedResponses，避免跑完整評估流程
+ *
+ * 砍掉的部分：理論框架、responseRules 列表、評估標準、行為分類、coachHint 規則、
+ * JSON schema 中所有非 suggestedResponses 欄位。輸入與輸出都大幅縮短，
+ * 模型延遲預期從 ~8-12s 降到 ~3-5s。
+ */
+export function buildHelpCardPrompt(
+  scenario: Scenario,
+  messages: ChatMessage[],
+  hiddenValues: HiddenValues,
+  approach: CounselingApproach = 'integrative'
+): string {
+  const defenseLabel =
+    hiddenValues.trust <= 30 ? '高' : hiddenValues.trust <= 60 ? '中' : '低'
+
+  // 只保留最近 6 則對話，避免脈絡過長拖慢生成
+  const recentMessages = messages.slice(-6)
+
+  const approachHint = getHelpCardApproachHint(approach)
+
+  return `你是輔導晤談教練，協助老師選擇下一句最合適的回應。
+
+## 個案
+${scenario.character.name}（${scenario.character.grade}，${scenario.character.gender}），目前防衛程度：${defenseLabel}
+
+## 數值
+信任：${hiddenValues.trust}　開放：${hiddenValues.openness}　情緒：${hiddenValues.emotion}　危機：${hiddenValues.crisis}
+${approachHint}
+## 最近對話
+${recentMessages.map((m) => `${m.role === 'user' ? '老師' : '個案'}：${m.content}`).join('\n')}
+
+## 任務
+基於上述脈絡，生成 3 個不同品質的「老師下一句回應」（各 15-40 字，口語自然）：
+- 一個「優質」回應（運用同理反映、適當提問或正常化等技巧，預期讓信任/開放上升）
+- 一個「中等」回應（基本回應但可更好，預期持平或小幅變化）
+- 一個「不當」回應（常見錯誤示範，例如說教、過早給建議、貼標籤、追問細節，預期扣分）
+請隨機排列順序，不要按品質排序。每個選項要像真正的輔導老師會說的話。
+
+## 回傳
+只回 JSON，不要其他文字：
+{ "suggestedResponses": ["回應A", "回應B", "回應C"] }`
+}
+
+function getHelpCardApproachHint(approach: CounselingApproach): string {
+  switch (approach) {
+    case 'person_centered':
+      return '\n## 取向\n優先採用同理反映、無條件接納、尊重沉默'
+    case 'sfbt':
+      return '\n## 取向\n優先運用例外問句、量尺問句、奇蹟問句、肯定資源'
+    case 'cbt':
+      return '\n## 取向\n優先運用蘇格拉底式提問、自動化思考辨識、認知重構'
+    case 'integrative':
+    default:
+      return ''
+  }
+}
+
 function getApproachPromptSection(approach: CounselingApproach): string {
   switch (approach) {
     case 'person_centered':

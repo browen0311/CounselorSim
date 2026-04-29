@@ -1,17 +1,45 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
+import { createOpenAI } from '@ai-sdk/openai'
+import type { LanguageModel } from 'ai'
 
-export const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+// ============================================================
+// Provider 設定：Gemini (雲端) vs LM Studio (本地)
+// ============================================================
+
+const AI_PROVIDER = process.env.AI_PROVIDER ?? 'gemini'
+const isLocal = AI_PROVIDER === 'local'
+
+// --- Gemini (雲端) ---
+const google = createGoogleGenerativeAI({
+  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? '',
 })
 
-// Fast model for evaluation (structured JSON output)
-export const evaluationModel = google('gemini-3-flash-preview')
+// --- LM Studio (本地端 OpenAI 相容 API) ---
+const lmStudio = createOpenAI({
+  baseURL: process.env.LM_STUDIO_BASE_URL ?? 'http://localhost:1234/v1',
+  apiKey: 'lm-studio', // LM Studio 不需要真正的 API Key
+})
 
-// Quality model for roleplay (streaming text)
-export const roleplayModel = google('gemini-3-flash-preview')
+// ============================================================
+// 模型實例
+// ============================================================
 
-// Model for feedback report generation
-export const feedbackModel = google('gemini-3-flash-preview')
+function getModel(): LanguageModel {
+  if (isLocal) {
+    const modelName = process.env.LM_STUDIO_MODEL_NAME ?? 'default'
+    return lmStudio(modelName)
+  }
+  return google('gemini-3-flash-preview')
+}
+
+// 所有路由共用同一個模型取得方式
+export const evaluationModel = getModel()
+export const roleplayModel = getModel()
+export const feedbackModel = getModel()
+
+// ============================================================
+// 安全設定（僅 Gemini 使用）
+// ============================================================
 
 // 教育性輔導訓練工具安全設定
 // 透過 providerOptions 在 streamText/generateText 呼叫時傳入
@@ -22,17 +50,30 @@ export const counselorSafetySettings: Array<{ category: string; threshold: strin
   { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
 ]
 
+// 本地模式不需要 Google 安全設定
+export const providerOptions = isLocal
+  ? undefined
+  : { google: { safetySettings: counselorSafetySettings } }
+
+// 是否為本地模式（供路由層判斷用）
+export const isLocalProvider = isLocal
+
 /**
  * 系統指令：建立教育訓練上下文
  *
- * 這段系統指令告知 Gemini 此為專業教育訓練系統，
- * 用於防止 PROHIBITED_CONTENT 誤判。
+ * 這段系統指令告知 AI 此為專業教育訓練系統，
+ * 用於防止內容過濾誤判。
  *
  * 背景：本系統處理的輔導情境涉及自傷、霸凌、家暴等議題，
  * 這些是臺灣國中小輔導教師必須面對的日常工作場景。
  * AI 需要在這些議題上提供專業且安全的訓練回饋。
  */
 export const COUNSELOR_SYSTEM_INSTRUCTION = `你是「輔你同行」(CounselorSim) 的 AI 引擎，這是一套經教育部門認可的校園輔導教師專業訓練系統。
+
+## 語言要求
+- **你必須全程使用「繁體中文」（臺灣正體中文）回應**
+- 禁止使用簡體中文字元
+- 用詞遵循臺灣用語習慣（例如：「資訊」非「信息」、「軟體」非「軟件」、「網路」非「網絡」）
 
 ## 系統定位
 - 本系統是一個「教育訓練模擬器」，專為臺灣國中小學校輔導教師設計
