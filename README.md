@@ -18,6 +18,16 @@
 
 ---
 
+## 畫面預覽
+
+![首頁](screenshots/01_homepage.png)
+
+![晤談對話](screenshots/02_dialogue.png)
+
+![回饋報告](screenshots/03_feedback.png)
+
+---
+
 ## 技術棧
 
 | 層級 | 技術 |
