@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -42,8 +43,13 @@ next-env.d.ts
 
 # temp/debug files
 tmp-*.html
-dev-server.log
-e2e-dev.log
+*.log
 e2e-test-report.md
+all_models.txt
+
+# 一次性 API/路由手動測試腳本（test-foo.mjs / test-foo.js）
+# 正式測試請放 web/tests/ 或 web/__tests__/
+test-*.mjs
+test-*.js
 
 .vercel

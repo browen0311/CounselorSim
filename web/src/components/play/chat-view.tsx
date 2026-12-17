@@ -18,6 +18,7 @@ import { getModule } from '@/data/modules'
 import { useChatSession } from '@/hooks/use-chat-session'
 import { ETHICS_WARNING_MESSAGE, SAFETY_ALERT_MESSAGE } from '@/lib/gemini/prompts'
 import { cn } from '@/lib/utils'
+import { readApiError } from '@/lib/api-error'
 import { useProgressStore } from '@/stores/progress-store'
 import { useSessionStore } from '@/stores/session-store'
 import type { EvaluationResult } from '@/types/chat'
@@ -37,6 +38,7 @@ import {
 import { ChatBubble } from '@/components/play/chat-bubble'
 import { ChatInput } from '@/components/play/chat-input'
 import { CoachHint } from '@/components/play/coach-hint'
+import { createPlayNotice, PlayNoticeAlert, type PlayNotice } from '@/components/play/play-notice'
 import { ValueDashboard } from '@/components/play/value-dashboard'
 
 const CHAT_BACKGROUNDS = [
@@ -50,9 +52,12 @@ const CHAT_BACKGROUNDS = [
 interface ChatViewProps {
   scenario: Scenario
   onFeedbackReady: (report: FeedbackReport) => void
+  /** 由上層保存：產生回饋報告時本元件會卸載，放在這裡會遺失失敗提示 */
+  notice: PlayNotice | null
+  onNoticeChange: (notice: PlayNotice | null) => void
 }
 
-export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
+export function ChatView({ scenario, onFeedbackReady, notice, onNoticeChange }: ChatViewProps) {
   const module = getModule(scenario.moduleId)
 
   const { session, isStreaming, sendMessage, stopStreaming } = useChatSession()
@@ -67,10 +72,8 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
   const [isRequestingHelp, setIsRequestingHelp] = useState(false)
   const [chatBgId, setChatBgId] = useState<string>('none')
   const [showBgPicker, setShowBgPicker] = useState(false)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isGeneratingFeedback, setIsGeneratingFeedback] = useState(false)
   const [showEndConfirm, setShowEndConfirm] = useState(false)
-  const [showRetryFeedback, setShowRetryFeedback] = useState(false)
 
   const messageViewportRef = useRef<HTMLDivElement | null>(null)
   const shouldAutoScrollRef = useRef(true)
@@ -182,7 +185,7 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
         }),
       })
 
-      if (!response.ok) throw new Error('Help card request failed')
+      if (!response.ok) throw await readApiError(response)
 
       const result = await response.json()
       if (result.suggestedResponses && result.suggestedResponses.length > 0) {
@@ -197,19 +200,18 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
       }
     } catch (error) {
       console.error('Help card failed:', error)
-      setErrorMessage('求助卡使用失敗，請稍後再試。')
+      onNoticeChange(createPlayNotice(error, { prefix: '求助卡使用失敗。' }))
     } finally {
       setIsRequestingHelp(false)
     }
-  }, [scenario.id, isStreaming, isRequestingHelp, helpCardCount])
+  }, [scenario.id, isStreaming, isRequestingHelp, helpCardCount, onNoticeChange])
 
   const handleEndSession = useCallback(async () => {
     const current = useSessionStore.getState().session
     if (!current || current.scenarioId !== scenario.id || isGeneratingFeedback) return
 
-    setErrorMessage(null)
+    onNoticeChange(null)
     setShowEndConfirm(false)
-    setShowRetryFeedback(false)
     setIsGeneratingFeedback(true)
     endSession()
     setStatus('generating_feedback')
@@ -228,9 +230,7 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
         }),
       })
 
-      if (!response.ok) {
-        throw new Error('Failed to generate feedback')
-      }
+      if (!response.ok) throw await readApiError(response)
 
       const report = (await response.json()) as FeedbackReport
       saveResult(current.scenarioId, report)
@@ -239,8 +239,9 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
     } catch (error) {
       console.error('Feedback generation failed:', error)
       setStatus('active')
-      setErrorMessage('回饋報告生成失敗。')
-      setShowRetryFeedback(true)
+      onNoticeChange(
+        createPlayNotice(error, { prefix: '回饋報告生成失敗。', canRetryFeedback: true })
+      )
     } finally {
       setIsGeneratingFeedback(false)
     }
@@ -248,21 +249,21 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
     endSession,
     isGeneratingFeedback,
     onFeedbackReady,
+    onNoticeChange,
     saveResult,
     scenario.id,
     setStatus,
   ])
 
   const handleSend = useCallback(
-    async (content: string) => {
-      setErrorMessage(null)
-      setShowRetryFeedback(false)
+    async (content: string): Promise<boolean> => {
+      onNoticeChange(null)
       setSuggestedResponses([])
 
       try {
         const result = await sendMessage(content)
         const activeSession = useSessionStore.getState().session
-        if (!result || !activeSession || activeSession.scenarioId !== scenario.id) return
+        if (!result || !activeSession || activeSession.scenarioId !== scenario.id) return true
 
         if (activeSession.coachMode) {
           setLatestHint(result.evaluation.coachHint ?? null)
@@ -284,19 +285,14 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
         if (result.ended || result.evaluation.triggerEvent === 'session_end') {
           await handleEndSession()
         }
+        return true
       } catch (error) {
         console.error('Send message failed:', error)
-        const message = error instanceof Error ? error.message : '未知錯誤'
-        if (message.includes('Evaluation')) {
-          setErrorMessage('評估回應失敗，請重新送出訊息。')
-        } else if (message.includes('Chat')) {
-          setErrorMessage('個案回應生成失敗，請重新送出訊息。')
-        } else {
-          setErrorMessage('連線異常，請確認網路狀態後重試。')
-        }
+        onNoticeChange(createPlayNotice(error, { suffix: '這一回合不計次。' }))
+        return false
       }
     },
-    [addSystemMessage, handleEndSession, scenario.id, sendMessage]
+    [addSystemMessage, handleEndSession, onNoticeChange, scenario.id, sendMessage]
   )
 
   if (!currentSession) {
@@ -422,40 +418,6 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
                 : `⏳ 剩下最後 ${remainingTurns} 回合，請把握機會完成晤談重點。`}
             </AlertDescription>
           </Alert>
-        )}
-
-        {errorMessage && (
-          <Alert variant="destructive" className="border-red-300 bg-red-50 text-red-700">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>操作失敗</AlertTitle>
-            <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span>{errorMessage}</span>
-              <Button
-                size="sm"
-                variant="outline"
-                className="border-red-300 text-red-700 hover:bg-red-100"
-                onClick={() => setErrorMessage(null)}
-              >
-                知道了
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
-
-        {showRetryFeedback && (
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              className="bg-teal-600 text-white hover:bg-teal-700"
-              onClick={() => {
-                setShowRetryFeedback(false)
-                void handleEndSession()
-              }}
-              disabled={isGeneratingFeedback}
-            >
-              重試生成報告
-            </Button>
-          </div>
         )}
 
         {isGeneratingFeedback && (
@@ -656,6 +618,25 @@ export function ChatView({ scenario, onFeedbackReady }: ChatViewProps) {
                     </button>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* 放在輸入框正上方，送出失敗時不用捲動就看得到 */}
+            {notice && (
+              <div className="space-y-3 border-t border-slate-200 bg-white px-3 pt-3 sm:px-4">
+                <PlayNoticeAlert notice={notice} onDismiss={() => onNoticeChange(null)} />
+                {notice.canRetryFeedback && (
+                  <div className="flex justify-end">
+                    <Button
+                      type="button"
+                      className="bg-teal-600 text-white hover:bg-teal-700"
+                      onClick={() => void handleEndSession()}
+                      disabled={isGeneratingFeedback}
+                    >
+                      重試生成報告
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
 

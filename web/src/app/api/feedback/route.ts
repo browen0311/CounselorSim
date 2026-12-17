@@ -5,7 +5,7 @@ import { feedbackModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/
 import { buildFeedbackPrompt } from '@/lib/gemini/feedback'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
-import { checkRateLimit } from '@/lib/rate-limit'
+import { enforceRateLimit, enforceTrialLimit, MAX_MESSAGE_CHARS, MAX_MESSAGES } from '@/lib/access'
 import type { ChatMessage } from '@/types/chat'
 import type { ValueSnapshot } from '@/types/values'
 
@@ -18,11 +18,11 @@ const requestSchema = z.object({
     z.object({
       id: z.string(),
       role: z.enum(['user', 'assistant', 'system']),
-      content: z.string(),
+      content: z.string().max(MAX_MESSAGE_CHARS),
       timestamp: z.number(),
       turn: z.number().optional(),
     })
-  ),
+  ).max(MAX_MESSAGES),
   valueHistory: z.array(
     z.object({
       turn: z.number(),
@@ -32,24 +32,18 @@ const requestSchema = z.object({
         emotion: z.number(),
         crisis: z.number(),
       }),
-      reasoning: z.string().optional(),
-      matchedRule: z.string().optional(),
+      reasoning: z.string().max(MAX_MESSAGE_CHARS).optional(),
+      matchedRule: z.string().max(MAX_MESSAGE_CHARS).optional(),
     })
-  ),
+  ).max(MAX_MESSAGES),
   coachMode: z.boolean(),
   turnCount: z.number(),
   approach: z.enum(['integrative', 'person_centered', 'sfbt', 'cbt']).default('integrative'),
 })
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
-  const rl = checkRateLimit(ip)
-  if (!rl.allowed) {
-    return NextResponse.json(
-      { error: 'RATE_LIMITED', message: '請求過於頻繁，請稍後再試' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
-    )
-  }
+  const rateLimited = enforceRateLimit(request)
+  if (rateLimited) return rateLimited
 
   try {
     const body = await request.json()
@@ -62,6 +56,9 @@ export async function POST(request: NextRequest) {
         { status: 404 }
       )
     }
+
+    const trialLimited = await enforceTrialLimit(request, 'feedback')
+    if (trialLimited) return trialLimited
 
     const rawPrompt = buildFeedbackPrompt(
       scenario,

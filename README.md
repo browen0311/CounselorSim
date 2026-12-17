@@ -90,6 +90,8 @@ npm run build
 npm start
 ```
 
+> **每日試用限制**：正式環境（`npm start`、Vercel）預設每位訪客每天只能完成 1～2 次演練，這是給公開示範站用的。自行架設、不想限制次數時，在 `.env.local` 或 Vercel 的環境變數加上 `TRIAL_LIMIT=off`。開發模式（`npm run dev`）與本地模型（`AI_PROVIDER=local`）本來就不限制。
+
 ---
 
 ## 部署到 Vercel
@@ -97,6 +99,7 @@ npm start
 1. 在 [Vercel](https://vercel.com) 建立專案，連結 Git 倉庫
 2. 在 Settings → Environment Variables 加入：
    - `GOOGLE_GENERATIVE_AI_API_KEY` = 你的 API Key
+   - `TRIAL_LIMIT` = `off`（不想限制每日演練次數時才需要）
 3. 部署會自動執行，完成後即可取得線上網址
 
 > API routes 已設定 `maxDuration = 60`（秒），適用於 Vercel Pro 方案。免費方案上限為 10 秒，可能導致回饋報告生成超時。

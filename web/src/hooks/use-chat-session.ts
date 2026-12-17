@@ -2,6 +2,7 @@
 
 import { useCallback, useRef } from 'react'
 import { useSessionStore } from '@/stores/session-store'
+import { ApiError, readApiError } from '@/lib/api-error'
 import { applyValueDelta } from '@/lib/value-engine'
 import type { EvaluationResult } from '@/types/chat'
 
@@ -21,12 +22,17 @@ export function useChatSession() {
   const addEvaluation = useSessionStore((s) => s.addEvaluation)
   const updateValues = useSessionStore((s) => s.updateValues)
   const setStreaming = useSessionStore((s) => s.setStreaming)
+  const restoreSession = useSessionStore((s) => s.restoreSession)
 
   const abortControllerRef = useRef<AbortController | null>(null)
 
   const sendMessage = useCallback(
     async (content: string) => {
       if (!session || isStreaming) return
+
+      // 送出前的狀態，AI 失敗時還原，讓這一回合不計次
+      const sessionBeforeSend = useSessionStore.getState().session
+      if (!sessionBeforeSend) return
 
       // Add user message
       addUserMessage(content)
@@ -73,12 +79,10 @@ export function useChatSession() {
       // evaluate 一回來就更新 dashboard，不等 chat stream
       const evalResultPromise: Promise<EvaluationResult> = (async () => {
         const evalResponse = await evalRequest
-        if (!evalResponse.ok) {
-          const errorBody = await evalResponse.json().catch(() => null)
-          const detail = errorBody?.detail ?? errorBody?.message ?? `HTTP ${evalResponse.status}`
-          throw new Error(`Evaluation failed: ${detail}`)
-        }
+        if (!evalResponse.ok) throw await readApiError(evalResponse)
         const evaluation: EvaluationResult = await evalResponse.json()
+        // 對話已失敗並還原，不要再套用這一回合的評估
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
         addEvaluation(evaluation)
         const newValues = applyValueDelta(
           currentSession.currentValues,
@@ -93,11 +97,7 @@ export function useChatSession() {
 
       try {
         const chatResponse = await chatRequest
-        if (!chatResponse.ok) {
-          const errorBody = await chatResponse.json().catch(() => null)
-          const detail = errorBody?.detail ?? errorBody?.message ?? `HTTP ${chatResponse.status}`
-          throw new Error(`Chat failed: ${detail}`)
-        }
+        if (!chatResponse.ok) throw await readApiError(chatResponse)
 
         // Create placeholder message for streaming
         const assistantMsgId = `msg-${Date.now()}-assistant`
@@ -120,10 +120,7 @@ export function useChatSession() {
           }
         }
 
-        // Ensure final message is set
-        if (fullText) {
-          updateAssistantMessage(assistantMsgId, fullText)
-        }
+        if (!fullText.trim()) throw new ApiError('EMPTY_RESPONSE', 'AI 沒有回傳內容')
 
         // 等 evaluate 結果（通常 stream 結束時已經完成）。
         // 失敗時降級為中性 evaluation，避免訊息已送出卻丟錯造成 UX 混亂。
@@ -148,6 +145,11 @@ export function useChatSession() {
           return
         }
         console.error('Chat session error:', error)
+        abortControllerRef.current?.abort()
+        // 使用者可能已經離開或重新開始，只還原同一場演練
+        if (useSessionStore.getState().session?.id === sessionBeforeSend.id) {
+          restoreSession(sessionBeforeSend)
+        }
         throw error
       } finally {
         setStreaming(false)
@@ -163,6 +165,7 @@ export function useChatSession() {
       addEvaluation,
       updateValues,
       setStreaming,
+      restoreSession,
     ]
   )
 

@@ -5,7 +5,7 @@ import { evaluationModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '
 import { buildEvaluationPrompt, buildHelpCardPrompt } from '@/lib/gemini/evaluator'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
-import { checkRateLimit } from '@/lib/rate-limit'
+import { enforceRateLimit, enforceTrialLimit, MAX_MESSAGE_CHARS, MAX_MESSAGES } from '@/lib/access'
 import type { ActionTag, ChatMessage } from '@/types/chat'
 import type { HiddenValues } from '@/types/values'
 
@@ -15,14 +15,14 @@ export const maxDuration = 60
 const messageSchema = z.object({
   id: z.string(),
   role: z.enum(['user', 'assistant', 'system']),
-  content: z.string(),
+  content: z.string().max(MAX_MESSAGE_CHARS),
   timestamp: z.number(),
   turn: z.number().optional(),
 })
 
 const requestSchema = z.object({
   scenarioId: z.string(),
-  messages: z.array(messageSchema),
+  messages: z.array(messageSchema).max(MAX_MESSAGES),
   hiddenValues: z.object({
     trust: z.number(),
     openness: z.number(),
@@ -35,14 +35,8 @@ const requestSchema = z.object({
 })
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
-  const rl = checkRateLimit(ip)
-  if (!rl.allowed) {
-    return NextResponse.json(
-      { error: 'RATE_LIMITED', message: '請求過於頻繁，請稍後再試' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
-    )
-  }
+  const rateLimited = enforceRateLimit(request)
+  if (rateLimited) return rateLimited
 
   try {
     const body = await request.json()
@@ -55,6 +49,9 @@ export async function POST(request: NextRequest) {
         { status: 404 }
       )
     }
+
+    const trialLimited = await enforceTrialLimit(request, parsed.guidedMode ? 'help' : 'evaluate')
+    if (trialLimited) return trialLimited
 
     // 求助卡走極簡 prompt：輸入/輸出都大幅縮短，延遲降到 ~3-5s
     const rawPrompt = parsed.guidedMode

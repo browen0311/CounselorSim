@@ -7,6 +7,7 @@ import { useProgressStore } from '@/stores/progress-store'
 import type { Scenario } from '@/types/scenario'
 import type { CounselingApproach } from '@/types/chat'
 import { APPROACH_META } from '@/types/chat'
+import { TrialInfo } from '@/components/play/trial-info'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -217,10 +218,12 @@ export function BriefingView({
                   求助卡
                 </p>
                 <p className="text-sm text-purple-700">
-                  對話中不知道怎麼回應時，可以點擊「求助卡」按鈕，AI 會提供 3 個建議回應供你參考。每位使用者有 100 次免費使用機會。
+                  對話中不知道怎麼回應時，可以點擊「求助卡」按鈕，AI 會提供 3 個建議回應供你參考。每位使用者有 100 次使用機會，公開版每天最多 10 次。
                 </p>
               </div>
             </div>
+
+            <TrialInfo />
 
             <div className="space-y-3">
               <Button

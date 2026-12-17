@@ -9,7 +9,8 @@ import { cn } from '@/lib/utils'
 const MAX_CHARS = 200
 
 interface ChatInputProps {
-  onSend: (content: string) => void | Promise<void>
+  /** 回傳 false 代表送出失敗，輸入內容會放回輸入框 */
+  onSend: (content: string) => Promise<boolean>
   disabled?: boolean
   placeholder?: string
   extraButton?: React.ReactNode
@@ -29,7 +30,8 @@ export function ChatInput({
     const trimmed = content.trim()
     if (!trimmed || disabled || isOverLimit) return
     setContent('')
-    await onSend(trimmed)
+    const sent = await onSend(trimmed)
+    if (!sent) setContent(trimmed)
   }
 
   return (

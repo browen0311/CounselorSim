@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Noto_Sans_TC } from 'next/font/google'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Header } from '@/components/layout/header'
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '@/lib/site-info'
 import './globals.css'
 
 const notoSansTC = Noto_Sans_TC({
@@ -61,6 +62,12 @@ export default function RootLayout({
             </p>
             <p className="mt-2 text-xs text-slate-400">
               輔你同行 CounselorSim v2.0 — 專為臺灣國中小輔導教師設計
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              聯絡作者：
+              <a href={CONTACT_MAILTO} className="underline underline-offset-2 hover:text-slate-700">
+                {CONTACT_EMAIL}
+              </a>
             </p>
           </footer>
         </TooltipProvider>

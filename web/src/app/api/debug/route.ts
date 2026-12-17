@@ -20,6 +20,11 @@ export const runtime = 'nodejs'
  *   GET /api/debug?id=D-1&test=all → tests evaluate + character + feedback
  */
 export async function GET(request: NextRequest) {
+  // 這個端點會實際呼叫 AI，只開放給本機開發使用
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'NOT_FOUND' }, { status: 404 })
+  }
+
   const searchParams = request.nextUrl.searchParams
   const scenarioId = searchParams.get('id') ?? 'A-1'
   const testScope = searchParams.get('test') ?? 'evaluate' // evaluate | character | all

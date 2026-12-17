@@ -10,6 +10,7 @@ import { useSessionStore } from '@/stores/session-store'
 import { BriefingView } from '@/components/play/briefing-view'
 import { ChatView } from '@/components/play/chat-view'
 import { FeedbackView } from '@/components/play/feedback-view'
+import type { PlayNotice } from '@/components/play/play-notice'
 
 interface PlayContainerProps {
   scenario: Scenario
@@ -25,6 +26,7 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
   const [coachMode, setCoachMode] = useState(true)
   const [approach, setApproach] = useState<CounselingApproach>('integrative')
   const [feedbackReport, setFeedbackReport] = useState<FeedbackReport | null>(null)
+  const [notice, setNotice] = useState<PlayNotice | null>(null)
 
   const currentSession = session?.scenarioId === scenario.id ? session : null
   const status = currentSession?.status ?? 'briefing'
@@ -42,6 +44,7 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
     setCoachMode(true)
     setApproach('integrative')
     setFeedbackReport(null)
+    setNotice(null)
   }, [scenario.id])
 
   useEffect(() => {
@@ -60,6 +63,7 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
 
   const handleStart = () => {
     setFeedbackReport(null)
+    setNotice(null)
     startSession(
       scenario.id,
       scenario.initialValues,
@@ -84,7 +88,12 @@ export function PlayContainer({ scenario }: PlayContainerProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          <ChatView scenario={scenario} onFeedbackReady={setFeedbackReport} />
+          <ChatView
+            scenario={scenario}
+            onFeedbackReady={setFeedbackReport}
+            notice={notice}
+            onNoticeChange={setNotice}
+          />
         </motion.div>
       )}
 

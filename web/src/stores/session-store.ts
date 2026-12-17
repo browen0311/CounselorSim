@@ -21,6 +21,7 @@ interface SessionState {
   setCurrentRole: (role: string) => void
   setStreaming: (streaming: boolean) => void
   endSession: () => void
+  restoreSession: (session: ChatSession) => void
   resetSession: () => void
 }
 
@@ -195,6 +196,10 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         endedAt: Date.now(),
       },
     })
+  },
+
+  restoreSession: (session) => {
+    set({ session })
   },
 
   resetSession: () => {

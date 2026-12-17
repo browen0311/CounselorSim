@@ -3,9 +3,10 @@ import { streamText } from 'ai'
 import { z } from 'zod'
 import { roleplayModel, providerOptions, COUNSELOR_SYSTEM_INSTRUCTION } from '@/lib/gemini/client'
 import { buildCharacterPrompt } from '@/lib/gemini/character'
+import { toCheckedTextStream } from '@/lib/gemini/checked-stream'
 import { sanitizePrompt } from '@/lib/gemini/sanitize'
 import { getScenario } from '@/data/scenarios'
-import { checkRateLimit } from '@/lib/rate-limit'
+import { enforceRateLimit, enforceTrialLimit, MAX_MESSAGE_CHARS, MAX_MESSAGES } from '@/lib/access'
 import type { ChatMessage, EvaluationResult } from '@/types/chat'
 import type { HiddenValues } from '@/types/values'
 
@@ -18,11 +19,11 @@ const requestSchema = z.object({
     z.object({
       id: z.string(),
       role: z.enum(['user', 'assistant', 'system']),
-      content: z.string(),
+      content: z.string().max(MAX_MESSAGE_CHARS),
       timestamp: z.number(),
       turn: z.number().optional(),
     })
-  ),
+  ).max(MAX_MESSAGES),
   hiddenValues: z.object({
     trust: z.number(),
     openness: z.number(),
@@ -37,7 +38,7 @@ const requestSchema = z.object({
       crisis: z.number(),
     }),
     matchedRule: z.string().nullable(),
-    reasoning: z.string(),
+    reasoning: z.string().max(MAX_MESSAGE_CHARS),
     triggerEvent: z.string().nullable(),
     coachHint: z.string().optional(),
   }),
@@ -47,14 +48,8 @@ const requestSchema = z.object({
 })
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
-  const rl = checkRateLimit(ip)
-  if (!rl.allowed) {
-    return NextResponse.json(
-      { error: 'RATE_LIMITED', message: '請求過於頻繁，請稍後再試' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
-    )
-  }
+  const rateLimited = enforceRateLimit(request)
+  if (rateLimited) return rateLimited
 
   try {
     const body = await request.json()
@@ -67,6 +62,9 @@ export async function POST(request: NextRequest) {
         { status: 404 }
       )
     }
+
+    const trialLimited = await enforceTrialLimit(request, 'chat')
+    if (trialLimited) return trialLimited
 
     const rawPrompt = buildCharacterPrompt(
       scenario,
@@ -84,9 +82,25 @@ export async function POST(request: NextRequest) {
       prompt,
       temperature: 0.8,
       providerOptions,
+      // 錯誤由下方 catch 統一記錄與回應
+      onError: () => {},
     })
 
-    return result.toTextStreamResponse()
+    let stream: ReadableStream<Uint8Array>
+    try {
+      stream = await toCheckedTextStream(result.fullStream)
+    } catch (genError) {
+      const detail = genError instanceof Error ? genError.message : String(genError)
+      console.error('Chat streamText error:', detail)
+      return NextResponse.json(
+        { error: 'AI_GENERATION_FAILED', message: '個案回應生成失敗' },
+        { status: 502 }
+      )
+    }
+
+    return new Response(stream, {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
