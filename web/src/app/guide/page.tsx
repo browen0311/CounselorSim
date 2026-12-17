@@ -94,7 +94,7 @@ export default function GuidePage() {
               {
                 step: 1,
                 title: "選擇一個情境",
-                description: "從情境選擇頁挑選一個想練習的議題。建議新手從 A-1（初階）開始熟悉操作。",
+                description: "從情境選擇頁挑選一個想練習的議題。建議新手從 G-1（初階）開始熟悉操作。",
                 icon: BookOpen
               },
               {
